@@ -6,6 +6,7 @@ import { projectsData } from "@/content/projects";
 import { ArrowUpRight, Zap, ChevronDown, ArrowRight, X, Check } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { TiltGlass } from "@/components/ui/TiltGlass";
 
 const categories = [
   { id: "all", label: "All" },
@@ -40,7 +41,7 @@ export function AppleWorkShowcase() {
   };
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-5 sm:py-6">
       <div className="lg-container">
         <SectionHeader
           eyebrow="04 · Verified Production Work"
@@ -68,15 +69,16 @@ export function AppleWorkShowcase() {
 
               return (
                 <React.Fragment key={project.id}>
-                  <button
-                    type="button"
-                    onClick={() => setExpandedId(isExpanded ? null : project.id)}
-                    aria-expanded={isExpanded}
-                    className={`lg-tap text-left p-5 rounded-[24px] flex flex-col justify-between gap-4 cursor-pointer min-w-0 border transition-colors ${isExpanded
-                      ? "glass-card-opaque border-[#0071e3]/45"
-                      : "glass-card hover:bg-white/80"
-                      }`}
-                  >
+                  <TiltGlass maxTilt={3.5} className="h-full">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedId(isExpanded ? null : project.id)}
+                      aria-expanded={isExpanded}
+                      className={`lg-tap w-full h-full text-left p-5 rounded-[24px] flex flex-col justify-between gap-4 cursor-pointer min-w-0 border transition-colors ${isExpanded
+                        ? "glass-card-opaque border-[#0071e3]/45"
+                        : "glass-card hover:bg-white/80"
+                        }`}
+                    >
                     <div className="w-full min-w-0">
                       <div className="flex items-center justify-between gap-2 mb-3.5">
                         <span
@@ -110,7 +112,8 @@ export function AppleWorkShowcase() {
                         aria-hidden="true"
                       />
                     </div>
-                  </button>
+                    </button>
+                  </TiltGlass>
 
                   {/* Full-width expanded glass detail capsule (grid-column: 1 / -1) */}
                   {isExpanded && (

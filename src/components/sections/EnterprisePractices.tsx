@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { servicesData } from "@/content/services";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { TextReveal } from "@/components/ui/TextReveal";
+import { TiltGlass } from "@/components/ui/TiltGlass";
 import {
   Globe,
   MapPin,
@@ -64,7 +65,7 @@ const iconMap: Record<string, { icon: React.ReactNode; color: string; soft: stri
 };
 
 const filterOptions = [
-  { id: "all", label: "All Practices" },
+  { id: "all", label: "All" },
   { id: "engineering", label: "Web & Apps" },
   { id: "growth", label: "AI & Maps" },
   { id: "infra", label: "Cloud & IT" },
@@ -79,82 +80,108 @@ export function EnterprisePractices() {
       : servicesData.filter((s) => (iconMap[s.iconName]?.group || "engineering") === filter);
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-5 sm:py-6">
       <div className="lg-container">
-        <ScrollReveal>
-          <SectionHeader
-            eyebrow="03 · IT Service Practices"
-            accentColor="#0071e3"
-            title="Full-spectrum IT engineering, built for measurable ROI."
-            subhead="From custom websites and Android/iOS portals to Google Business dominance, AI automation, and cloud IT infrastructure — delivered with enterprise precision."
-            rightSlot={
-              <SegmentedControl
-                ariaLabel="Filter IT service practices"
-                options={filterOptions}
-                value={filter}
-                onChange={setFilter}
-              />
-            }
-          />
-        </ScrollReveal>
+        <div className="glass-tray">
+          <div className="bento-grid-reverse items-start">
+            {/* LEFT: Sticky Narrative Rail (stays pinned while right cards scroll) */}
+            <div className="min-[1081px]:sticky min-[1081px]:top-[78px] glass-card-strong p-6 sm:p-7 space-y-5">
+              <div>
+                <span className="lg-kicker mb-2">03 · IT Service Practices</span>
+                <TextReveal
+                  text="Full-spectrum IT engineering, built for ROI."
+                  as="h2"
+                  className="text-[clamp(1.55rem,2.6vw,2.1rem)] font-extrabold text-[#0d1220] tracking-[-0.036em] leading-[1.08] mb-3"
+                />
+                <p className="prose-justify text-[0.88rem] text-[#374157] leading-[1.6]">
+                  From custom websites and Android/iOS portals to Google Business dominance, AI automation, and cloud infrastructure — filter by practice below.
+                </p>
+              </div>
 
-        <ScrollReveal delay={80}>
-          <div className="glass-tray">
-            <div className="bento-grid-3">
-              {visibleServices.map((service) => {
+              <div>
+                <SegmentedControl
+                  ariaLabel="Filter IT service practices"
+                  options={filterOptions}
+                  value={filter}
+                  onChange={setFilter}
+                />
+              </div>
+
+              <div className="glass-well p-4 flex items-center justify-between gap-3 text-[0.8rem]">
+                <span className="font-semibold text-[#606d85]">Active practices</span>
+                <span className="font-extrabold text-[#0d1220] tabular-nums">
+                  {visibleServices.length} of {servicesData.length}
+                </span>
+              </div>
+
+              <Link
+                href="/services"
+                className="lg-tap group inline-flex items-center justify-center gap-1.5 w-full min-h-[44px] rounded-full glass-pill-dark text-white text-[0.82rem] font-semibold"
+              >
+                <span>Compare All Services</span>
+                <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
+              </Link>
+            </div>
+
+            {/* RIGHT: Cascading 3D-Tilt Practice Cards */}
+            <div className="bento-grid-2">
+              {visibleServices.map((service, idx) => {
                 const meta = iconMap[service.iconName] || iconMap.Globe;
                 return (
-                  <Link
-                    key={service.id}
-                    href={`/services/${service.slug}`}
-                    className="lg-tap lg-hover-lift group glass-card-strong p-6 flex flex-col justify-between gap-5"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <div
-                          className="w-10 h-10 rounded-[14px] flex items-center justify-center shrink-0 border border-white/85"
-                          style={{ backgroundColor: meta.soft, color: meta.color }}
-                        >
-                          {meta.icon}
-                        </div>
-                        <span className="text-[0.72rem] font-extrabold px-3 py-1 rounded-full bg-white/85 border border-white text-[#0d1220] tabular-nums whitespace-nowrap">
-                          From {service.startingPrice}
-                        </span>
-                      </div>
-
-                      <h3 className="text-[1.15rem] font-extrabold text-[#0d1220] tracking-[-0.03em] mb-1.5 group-hover:text-[#0071e3] transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="prose-justify text-[0.82rem] text-[#374157] leading-[1.56] mb-4">
-                        {service.shortDescription}
-                      </p>
-
-                      <div className="glass-well p-3 space-y-1.5">
-                        {service.deliverables.slice(0, 2).map((d, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-start gap-2 text-[0.75rem] font-semibold text-[#0d1220]"
-                          >
-                            <Check className="w-3.5 h-3.5 text-[#0fa37c] shrink-0 mt-0.5" aria-hidden="true" />
-                            <span className="line-clamp-1">{d}</span>
+                  <ScrollReveal key={service.id} delay={idx * 45}>
+                    <TiltGlass maxTilt={4} className="h-full">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="lg-tap group glass-card-strong p-5 sm:p-6 flex flex-col justify-between gap-4 h-full"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center justify-between gap-2 mb-3.5">
+                            <div
+                              className="w-10 h-10 rounded-[14px] flex items-center justify-center shrink-0 border border-white/85"
+                              style={{ backgroundColor: meta.soft, color: meta.color }}
+                            >
+                              {meta.icon}
+                            </div>
+                            <span className="text-[0.7rem] font-extrabold px-2.5 py-1 rounded-full bg-white/85 border border-white text-[#0d1220] tabular-nums whitespace-nowrap">
+                              From {service.startingPrice}
+                            </span>
                           </div>
-                        ))}
-                      </div>
-                    </div>
 
-                    <div className="pt-3 border-t border-[#0d1220]/8 flex items-center justify-between gap-2 text-[0.76rem] font-bold">
-                      <span className="text-[#606d85] tabular-nums">{service.deliveryTime}</span>
-                      <span className="inline-flex items-center gap-1" style={{ color: meta.color }}>
-                        <span>Explore Scope</span>
-                        <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </Link>
+                          <h3 className="text-[1.1rem] font-extrabold text-[#0d1220] tracking-[-0.03em] mb-1.5 group-hover:text-[#0071e3] transition-colors">
+                            {service.title}
+                          </h3>
+                          <p className="prose-justify text-[0.8rem] text-[#374157] leading-[1.54] mb-3.5">
+                            {service.shortDescription}
+                          </p>
+
+                          <div className="glass-well p-3 space-y-1.5">
+                            {service.deliverables.slice(0, 2).map((d, i) => (
+                              <div
+                                key={i}
+                                className="flex items-start gap-2 text-[0.74rem] font-semibold text-[#0d1220]"
+                              >
+                                <Check className="w-3.5 h-3.5 text-[#0fa37c] shrink-0 mt-0.5" aria-hidden="true" />
+                                <span className="line-clamp-1">{d}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-[#0d1220]/8 flex items-center justify-between gap-2 text-[0.74rem] font-bold">
+                          <span className="text-[#606d85] tabular-nums">{service.deliveryTime}</span>
+                          <span className="inline-flex items-center gap-1" style={{ color: meta.color }}>
+                            <span>Explore</span>
+                            <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </Link>
+                    </TiltGlass>
+                  </ScrollReveal>
                 );
               })}
             </div>
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );

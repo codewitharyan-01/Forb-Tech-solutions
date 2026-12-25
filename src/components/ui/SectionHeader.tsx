@@ -23,7 +23,7 @@ export function SectionHeader({
   if (rightSlot) {
     return (
       <div
-        className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-8 ${className}`}
+        className={`flex flex-col md:flex-row md:items-end justify-between gap-3 mb-3.5 md:mb-4 ${className}`}
       >
         <div className="max-w-2xl min-w-0">
           {eyebrow && (
@@ -52,7 +52,7 @@ export function SectionHeader({
       : "text-left items-start";
 
   return (
-    <div className={`flex flex-col mb-6 md:mb-8 max-w-2xl ${alignClasses} ${className}`}>
+    <div className={`flex flex-col mb-3.5 md:mb-4 max-w-2xl ${alignClasses} ${className}`}>
       {eyebrow && (
         <span
           className="lg-kicker mb-2 select-none"

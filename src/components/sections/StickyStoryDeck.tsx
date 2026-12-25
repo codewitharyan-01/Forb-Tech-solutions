@@ -165,7 +165,7 @@ export function StickyStoryDeck() {
   }, []);
 
   return (
-    <section id="story" className="py-10 sm:py-14">
+    <section id="story" className="py-5 sm:py-6">
       <div className="lg-container">
         <SectionHeader
           eyebrow="01 · The ForbTech Architecture"
@@ -175,7 +175,7 @@ export function StickyStoryDeck() {
         />
 
         {/* Sticky Layer-by-Layer Stack */}
-        <div className="relative space-y-6 sm:space-y-8 pb-6">
+        <div className="relative space-y-4 pb-3">
           {stackCards.map((card, index) => {
             const stickyTop = 74 + index * 14;
             return (
@@ -191,8 +191,8 @@ export function StickyStoryDeck() {
                 className="sticky will-change-transform origin-top"
               >
                 {/* Opaque frosted gradient so underlying text NEVER bleeds through */}
-                <div className="glass-card-opaque p-6 sm:p-8 lg:p-10">
-                  <div className="bento-grid-main items-center gap-6">
+                <div className="glass-card-opaque p-5 sm:p-6">
+                  <div className="bento-grid-main items-center gap-4">
                     {/* Left Story Content */}
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center gap-2.5">

@@ -40,7 +40,7 @@ export function TechMarquee() {
   const isPaused = speed === "pause";
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-5 sm:py-6">
       <div className="lg-container">
         <ScrollReveal>
           <SectionHeader
