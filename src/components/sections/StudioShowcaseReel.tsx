@@ -108,7 +108,7 @@ export function StudioShowcaseReel() {
       <div className="lg-container">
         <ScrollReveal>
           <SectionHeader
-            eyebrow="Studio Showcase Reel"
+            eyebrow="02 · Studio Showcase Reel"
             accentColor="#0071e3"
             title="Engineering in motion. Built like an enterprise practice."
             subhead="Switch chapters or pause the reel to inspect how ForbTech integrates web engineering, cloud infrastructure, Google Maps authority, and mobile apps."

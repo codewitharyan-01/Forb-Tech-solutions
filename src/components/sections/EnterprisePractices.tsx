@@ -83,7 +83,7 @@ export function EnterprisePractices() {
       <div className="lg-container">
         <ScrollReveal>
           <SectionHeader
-            eyebrow="IT Service Practices"
+            eyebrow="03 · IT Service Practices"
             accentColor="#0071e3"
             title="Full-spectrum IT engineering, built for measurable ROI."
             subhead="From custom websites and Android/iOS portals to Google Business dominance, AI automation, and cloud IT infrastructure — delivered with enterprise precision."

@@ -43,7 +43,7 @@ export function AppleWorkShowcase() {
     <section className="py-10 sm:py-14">
       <div className="lg-container">
         <SectionHeader
-          eyebrow="05 · Verified Production Work"
+          eyebrow="04 · Verified Production Work"
           title="Live client websites. Tap any tile to inspect."
           subhead="Every project below is a real business in Gujarat. Select a tile to expand its full case preview, measurable result, and live link."
           rightSlot={
@@ -72,11 +72,10 @@ export function AppleWorkShowcase() {
                     type="button"
                     onClick={() => setExpandedId(isExpanded ? null : project.id)}
                     aria-expanded={isExpanded}
-                    className={`lg-tap text-left p-5 rounded-[24px] flex flex-col justify-between gap-4 cursor-pointer min-w-0 border transition-colors ${
-                      isExpanded
-                        ? "glass-card-opaque border-[#0071e3]/45"
-                        : "glass-card hover:bg-white/80"
-                    }`}
+                    className={`lg-tap text-left p-5 rounded-[24px] flex flex-col justify-between gap-4 cursor-pointer min-w-0 border transition-colors ${isExpanded
+                      ? "glass-card-opaque border-[#0071e3]/45"
+                      : "glass-card hover:bg-white/80"
+                      }`}
                   >
                     <div className="w-full min-w-0">
                       <div className="flex items-center justify-between gap-2 mb-3.5">
@@ -105,9 +104,8 @@ export function AppleWorkShowcase() {
                         {isExpanded ? "Hide details" : "Expand preview"}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          isExpanded ? "rotate-180" : ""
-                        }`}
+                        className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""
+                          }`}
                         style={{ color: palette.fg }}
                         aria-hidden="true"
                       />

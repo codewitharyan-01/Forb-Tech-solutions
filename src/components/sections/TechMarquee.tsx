@@ -44,7 +44,7 @@ export function TechMarquee() {
       <div className="lg-container">
         <ScrollReveal>
           <SectionHeader
-            eyebrow="06 · Capabilities & Stack"
+            eyebrow="05 · Capabilities & Stack"
             accentColor="#0fa37c"
             title="Modern stack. Tuned for speed."
             subhead="Dual-line transit marquee of every technology and SEO layer we ship in production. Hover any track or adjust pace below."
