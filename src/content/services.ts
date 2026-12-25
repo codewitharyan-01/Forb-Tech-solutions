@@ -276,4 +276,49 @@ export const servicesData: ServiceItem[] = [
       },
     ],
   },
+  {
+    id: "ai-automation",
+    slug: "ai-automation",
+    title: "AI Agents & Workflow Automation",
+    shortDescription:
+      "WhatsApp AI assistants, automated CRM lead pipelines, and custom business workflow bots that work 24/7.",
+    heroHeadline: "Intelligent AI & WhatsApp Automation Built for Real Business Operations",
+    heroSubhead:
+      "Automate repetitive customer inquiries, appointment confirmations, invoice follow-ups, and lead routing without hiring extra back-office staff.",
+    iconName: "Bot",
+    startingPrice: "₹14,999",
+    deliveryTime: "7 - 14 Days",
+    whoItIsFor: [
+      "Clinics, gyms, and service firms drowning in repetitive WhatsApp inquiries",
+      "B2B sales teams needing automatic CRM logging and instant quote follow-ups",
+      "Growing brands wanting 24/7 multilingual customer support trained on their own catalog",
+    ],
+    whoItIsNotFor: [
+      "Businesses looking for generic spam blasts instead of helpful customer automation",
+    ],
+    deliverables: [
+      "Custom WhatsApp Cloud API or web AI assistant trained on your services & pricing",
+      "Automated lead capture synced directly to Google Sheets, CRM, or founder alerts",
+      "Appointment scheduling, reminder triggers, and instant PDF brochure dispatch",
+      "Human handoff rules so complex queries escalate straight to your team",
+      "Full prompt architecture, webhook source code, and dashboard ownership",
+    ],
+    process: [
+      { step: 1, title: "Workflow Audit", desc: "Map repetitive manual chats, lead leaks, and daily bottlenecks.", days: "Day 1-2" },
+      { step: 2, title: "Knowledge & Guardrails", desc: "Structure your pricing, FAQs, and strict anti-hallucination boundaries.", days: "Day 3-5" },
+      { step: 3, title: "API & Webhook Integration", desc: "Connect WhatsApp, forms, calendar, and sheet/CRM pipelines.", days: "Day 6-10" },
+      { step: 4, title: "Live Testing & Handover", desc: "Stress-test edge cases on mobile and transfer full control.", days: "Day 11-14" },
+    ],
+    relevantProjects: ["anaya-dental", "life-fitness"],
+    faqs: [
+      {
+        q: "Can the AI bot hand over a conversation to me on WhatsApp?",
+        a: "Yes. Whenever a buyer asks for a custom discount, urgent call, or out-of-scope request, the workflow immediately notifies you with the full chat context.",
+      },
+      {
+        q: "Will I have full ownership of the automation scripts?",
+        a: "Yes. All API integrations, scripts, and cloud functions live in your own repository and cloud account.",
+      },
+    ],
+  },
 ];

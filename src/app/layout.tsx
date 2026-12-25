@@ -1,10 +1,25 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { StickyMobileBar } from "@/components/ui/StickyMobileBar";
+import { AmbientGlassCanvas } from "@/components/ui/AmbientGlassCanvas";
 import { siteConfig } from "@/content/siteConfig";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -58,14 +73,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Accessible Viewport with Zoom Enabled (Never user-scalable=false)
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0E24" },
-  ],
+  themeColor: "#eef3fb",
 };
 
 const jsonLd = {
@@ -106,30 +117,34 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-[#0071e3]/20 selection:text-current">
-        {/* Skip to Main Content Link for WCAG Keyboard Navigation */}
+      <body suppressHydrationWarning className="min-h-screen antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--deep-indigo)] focus:text-white focus:rounded-md focus:shadow-lg focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#0d1220] focus:text-white focus:rounded-full focus:shadow-lg focus:outline-none"
         >
           Skip to main content
         </a>
 
+        <AmbientGlassCanvas />
+
         <ThemeProvider>
-          <div className="flex min-h-screen flex-col">
+          <div className="relative z-10 flex min-h-screen flex-col">
             <Navbar />
             <main id="main-content" className="flex-1">
               {children}
             </main>
             <Footer />
-            <StickyMobileBar />
           </div>
         </ThemeProvider>
       </body>

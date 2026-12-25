@@ -1,173 +1,189 @@
 import React from "react";
 import type { Metadata } from "next";
-import { siteConfig } from "@/content/siteConfig";
+import Image from "next/image";
+import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { WhatsAppCTA } from "@/components/ui/WhatsAppCTA";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Check, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { Check, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Founder Aryan & ForbTech | Local Digital Partner in Gujarat",
+  title: "About Founder Aryan & ForbTech Solutions | IT Engineering Partner",
   description:
-    "Learn about Aryan, founder of ForbTech. Why we build fast, budget-friendly websites for small businesses across Gujarat with 100% code ownership.",
+    "Learn about Aryan, founder of ForbTech Solutions. Enterprise-rigor web platforms, apps, AI automation, Google Maps SEO, and IT infrastructure with 100% ownership.",
 };
+
+const principles = [
+  {
+    num: "01",
+    title: "100% Ownership",
+    color: "#0071e3",
+    desc: "Your domain, cloud accounts, and every line of source code belong to you from launch day.",
+  },
+  {
+    num: "02",
+    title: "4G Speed First",
+    color: "#5e5ce6",
+    desc: "Software engineered to paint under 2.0 seconds on standard mobile networks without bloat.",
+  },
+  {
+    num: "03",
+    title: "Fixed Estimates",
+    color: "#d97706",
+    desc: "Scope is locked before deposit. The blueprint price agreed upfront is the exact price you pay.",
+  },
+  {
+    num: "04",
+    title: "Direct Architect",
+    color: "#0fa37c",
+    desc: "Zero middlemen. Straight engineering answers and staging previews directly on WhatsApp.",
+  },
+];
 
 export default function AboutPage() {
   return (
-    <div className="py-12 md:py-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <Breadcrumb items={[{ label: "About" }]} className="mb-10" />
+    <div className="py-8 sm:py-12 relative">
+      <div className="lg-container">
+        <Breadcrumb items={[{ label: "About" }]} className="mb-6" />
 
-        <div className="max-w-3xl mb-16">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff] block mb-3">
-            Founder Story &bull; Gujarat
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[var(--foreground)] tracking-[-0.035em] leading-[1.08]">
-            Crafting software for businesses that build Gujarat.
+        <div className="max-w-3xl mb-8 sm:mb-10">
+          <span className="lg-kicker mb-2">Company &amp; Leadership &bull; Gujarat</span>
+          <h1 className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold text-[#0d1220] tracking-[-0.04em] leading-[1.06]">
+            Enterprise engineering clarity. Direct founder accountability.
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-[var(--muted-text)] leading-relaxed prose-readable font-normal">
-            ForbTech was founded to solve a straightforward challenge: local businesses were paying agency retainers for slow, bloated websites that failed to turn Google searches into customers.
+          <p className="mt-3.5 prose-justify text-[0.95rem] sm:text-[1.02rem] text-[#374157] leading-[1.6] prose-readable">
+            ForbTech Solutions bridges the gap between bloated legacy IT agencies and modern software engineering — delivering fast web platforms, mobile apps, Google Maps growth, and AI automation.
           </p>
         </div>
 
-        {/* Narrative & Founder Block */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-24">
-          <div className="lg:col-span-7 space-y-6 text-sm sm:text-base text-[var(--foreground)] leading-relaxed font-normal">
-            <h2 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-              The Purpose
-            </h2>
-            <p className="text-[var(--muted-text)]">
-              In cities like Ahmedabad, Surat, and Gandhinagar, exceptional clinics, farsan shops, gyms, and retail stores have loyal neighborhood foot-traffic. But when new residents or out-of-town buyers search for their services on Google, they are invisible.
-            </p>
-            <p className="text-[var(--muted-text)]">
-              Traditional tech agencies often compound the problem with three common practices:
-            </p>
-            <ul className="space-y-3 pl-2 text-xs sm:text-sm text-[var(--foreground)]">
-              <li className="flex items-start gap-2.5">
-                <span className="text-[var(--muted-text)] font-semibold">01</span>
-                <span>Unpredictable hourly billing with surprise add-on charges.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-[var(--muted-text)] font-semibold">02</span>
-                <span>Sluggish WordPress templates that take 8 seconds to open on mobile networks.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-[var(--muted-text)] font-semibold">03</span>
-                <span>Locking clients into proprietary setups and monthly maintenance retainers.</span>
-              </li>
-            </ul>
-            <p className="text-[var(--muted-text)]">
-              I established ForbTech on an uncompromising standard: <strong>fast, custom-coded websites and Google Maps listings with 100% full ownership handed directly to the client</strong>. No corporate jargon, no sales pressure, and a direct line to the engineer who actually builds your software.
-            </p>
-          </div>
-
-          <div className="lg:col-span-5 p-8 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-6">
-            <div className="flex items-center gap-4 border-b border-[var(--line)] pb-6">
-              <div className="w-12 h-12 rounded-full bg-[var(--foreground)] text-[var(--background)] flex items-center justify-center font-semibold text-lg shrink-0">
-                A
+        <div className="glass-tray mb-12">
+          <div className="bento-grid-main items-stretch">
+            <div className="glass-card-strong p-6 sm:p-8 space-y-5">
+              <h2 className="text-[1.35rem] font-extrabold tracking-[-0.03em] text-[#0d1220]">
+                Why ForbTech Solutions Exists
+              </h2>
+              <p className="prose-justify text-[0.9rem] text-[#374157] leading-[1.62]">
+                Across Ahmedabad, Surat, Vadodara, Rajkot, and beyond, ambitious businesses invest heavily in digital growth only to get stuck with slow templates, opaque hourly billing, or agencies that lock down domains and code behind recurring retainers.
+              </p>
+              <div className="glass-well p-4 space-y-2.5 text-[0.84rem] text-[#0d1220] font-medium">
+                <div className="flex items-start gap-2.5">
+                  <span className="text-[#0071e3] font-extrabold tabular-nums">01</span>
+                  <span>Transparent, fixed-scope architecture before a single line of code is billed.</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="text-[#5e5ce6] font-extrabold tabular-nums">02</span>
+                  <span>Modern React, Next.js, Cloud &amp; AI systems built for real-world 4G performance.</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="text-[#0fa37c] font-extrabold tabular-nums">03</span>
+                  <span>Complete source code, GitHub repository, DNS, and cloud ownership transferred to you.</span>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-semibold text-[var(--foreground)] tracking-tight">Aryan</h3>
-                <p className="text-xs text-[var(--muted-text)]">Founder &amp; Lead Engineer</p>
-                <p className="text-xs text-[var(--muted-text)] mt-0.5">Gujarat, India</p>
-              </div>
+              <p className="prose-justify text-[0.9rem] text-[#374157] leading-[1.62]">
+                You work directly with the principal engineer designing and deploying your software — combining institutional IT discipline with rapid 7-day execution.
+              </p>
             </div>
 
-            <div className="space-y-3 text-xs text-[var(--foreground)]">
-              <div className="flex items-start gap-2.5">
-                <Check className="w-3.5 h-3.5 text-[#34c759] shrink-0 mt-0.5" />
-                <span>Direct WhatsApp contact on every active project</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Check className="w-3.5 h-3.5 text-[#34c759] shrink-0 mt-0.5" />
-                <span>100% client ownership of code, domain, and accounts</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Check className="w-3.5 h-3.5 text-[#34c759] shrink-0 mt-0.5" />
-                <span>Fixed price quotes defined and agreed upfront</span>
-              </div>
-            </div>
+            <div className="glass-card-opaque p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-5">
+                <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-[#0d1220]/8">
+                  <Image
+                    src="/images/hero-studio-glass.jpg"
+                    alt="ForbTech Solutions engineering studio workspace"
+                    fill
+                    sizes="(max-width: 1080px) 100vw, 480px"
+                    className="object-cover"
+                  />
+                </div>
 
-            <div className="pt-4 border-t border-[var(--line)]">
+                <div className="flex items-center gap-3.5 pb-4 border-b border-[#0d1220]/8">
+                  <div className="w-12 h-12 rounded-full glass-pill-dark flex items-center justify-center font-extrabold text-lg shrink-0 text-white">
+                    A
+                  </div>
+                  <div>
+                    <h3 className="text-[1rem] font-extrabold text-[#0d1220] tracking-[-0.02em]">
+                      Aryan
+                    </h3>
+                    <p className="text-[0.76rem] font-semibold text-[#606d85]">
+                      Founder &amp; Principal Solutions Architect &bull; Gujarat
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-2 text-[0.8rem] font-semibold text-[#0d1220]">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-[#0fa37c] shrink-0" />
+                    <span>Direct WhatsApp channel on every active project</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-[#0071e3] shrink-0" />
+                    <span>100% client ownership of code, domain &amp; cloud</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-[#5e5ce6] shrink-0" />
+                    <span>6+ verified live production deployments</span>
+                  </div>
+                </div>
+              </div>
+
               <WhatsAppCTA
                 size="md"
+                variant="accent"
                 label="Chat with Aryan"
-                message="Hi Aryan, I read your story on ForbTech and would like to discuss a project."
+                message="Hi Aryan, I read about ForbTech Solutions and would like to discuss a project."
                 className="w-full"
               />
             </div>
           </div>
         </div>
 
-        {/* 4 Core Standards */}
-        <div className="mb-24">
+        <div className="mb-12">
           <SectionHeader
-            eyebrow="Standards"
-            title="The principles we build by."
-            subhead="Every technical and design decision is measured against these four commitments."
+            eyebrow="Operating Principles"
+            title="The standards we engineer by."
+            subhead="Every technical and business decision is measured against four commitments."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-              <span className="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] block mb-2">01</span>
-              <h3 className="text-base font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                100% Ownership
-              </h3>
-              <p className="text-xs text-[var(--muted-text)] leading-relaxed font-normal">
-                Your domain, hosting accounts, and every line of code belong to you. We never lock you in.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-              <span className="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] block mb-2">02</span>
-              <h3 className="text-base font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                4G Speed First
-              </h3>
-              <p className="text-xs text-[var(--muted-text)] leading-relaxed font-normal">
-                Websites engineered to open under 2.0 seconds on standard mobile networks without lag.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-              <span className="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] block mb-2">03</span>
-              <h3 className="text-base font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                Fixed Estimates
-              </h3>
-              <p className="text-xs text-[var(--muted-text)] leading-relaxed font-normal">
-                Scope is locked before deposit. The price agreed upon is the exact price you pay.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-              <span className="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] block mb-2">04</span>
-              <h3 className="text-base font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                Clear Communication
-              </h3>
-              <p className="text-xs text-[var(--muted-text)] leading-relaxed font-normal">
-                Zero jargon. Straight answers and progress updates directly on WhatsApp.
-              </p>
+          <div className="glass-tray">
+            <div className="bento-grid-4">
+              {principles.map((p) => (
+                <div key={p.num} className="glass-card-strong p-6">
+                  <span
+                    className="lg-kicker block mb-2 tabular-nums"
+                    style={{ color: p.color }}
+                  >
+                    {p.num}
+                  </span>
+                  <h3 className="text-[1.08rem] font-extrabold text-[#0d1220] tracking-[-0.025em] mb-2">
+                    {p.title}
+                  </h3>
+                  <p className="prose-justify text-[0.82rem] text-[#374157] leading-[1.56]">
+                    {p.desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Bottom Banner */}
-        <div className="rounded-3xl bg-[var(--surface-sunken)] border border-[var(--line)] p-10 text-center max-w-2xl mx-auto shadow-sm">
-          <h2 className="text-2xl font-semibold text-[var(--foreground)] tracking-tight mb-3">
-            Inspect our live track record.
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--muted-text)] mb-6 font-normal leading-relaxed">
-            Test the 6 live client projects built by ForbTech to verify performance and design quality.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1 px-5 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 text-xs font-medium transition-colors shadow-xs"
-            >
-              <span>View live projects</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-            <WhatsAppCTA size="sm" label="Chat with Aryan" />
+        <div className="glass-tray">
+          <div className="glass-card-opaque p-7 sm:p-10 text-center">
+            <h2 className="text-[1.45rem] sm:text-[1.8rem] font-extrabold text-[#0d1220] tracking-[-0.032em] mb-2.5">
+              Inspect our verified live deployments.
+            </h2>
+            <p className="text-[0.88rem] text-[#374157] mb-6 max-w-lg mx-auto leading-[1.58]">
+              Test real production websites built by ForbTech Solutions for speed and mobile usability.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/work"
+                className="lg-tap group inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full glass-pill-dark text-white text-[0.84rem] font-semibold"
+              >
+                <span>View live projects</span>
+                <ArrowRight className="w-4 h-4 lg-arrow" aria-hidden="true" />
+              </Link>
+              <WhatsAppCTA size="md" variant="pill" label="Chat with Aryan" />
+            </div>
           </div>
         </div>
       </div>

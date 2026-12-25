@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { MessageCircle, ChevronRight } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "blue" | "secondary" | "ghost" | "link" | "whatsapp" | "outline" | "turmeric";
@@ -22,34 +22,26 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseClasses =
-    "inline-flex items-center justify-center font-medium rounded-full transition-all duration-200 cursor-pointer text-center select-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]";
+    "lg-tap inline-flex items-center justify-center font-semibold rounded-full cursor-pointer text-center select-none disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap";
 
   const sizeClasses = {
-    sm: "px-4 py-1.5 text-xs gap-1.5 min-h-[34px]",
-    md: "px-5 py-2.5 text-sm gap-2 min-h-[42px]",
-    lg: "px-7 py-3 text-base gap-2.5 min-h-[48px]",
+    sm: "px-4 py-2 text-[0.78rem] gap-1.5 min-h-[38px]",
+    md: "px-5 py-2.5 text-[0.86rem] gap-2 min-h-[42px]",
+    lg: "px-6 py-3 text-[0.92rem] gap-2.5 min-h-[48px]",
   }[size];
 
   const variantClasses = {
-    primary:
-      "bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 shadow-xs",
-    blue:
-      "bg-[#0071e3] hover:bg-[#0077ed] text-white shadow-xs",
-    turmeric:
-      "bg-[#0071e3] hover:bg-[#0077ed] text-white shadow-xs",
-    whatsapp:
-      "bg-[#0071e3] hover:bg-[#0077ed] text-white shadow-xs",
-    secondary:
-      "bg-[var(--surface-sunken)] text-[var(--foreground)] hover:bg-[var(--surface-hover)] border border-[var(--line)]",
-    ghost:
-      "bg-transparent text-[var(--foreground)] hover:bg-[var(--surface-sunken)]",
-    outline:
-      "bg-transparent text-[var(--foreground)] border border-[var(--line)] hover:bg-[var(--surface-sunken)]",
-    link:
-      "bg-transparent text-[#0071e3] dark:text-[#2997ff] hover:underline p-0 min-h-0 font-normal inline-flex items-center gap-1",
+    primary: "glass-pill-dark text-white",
+    blue: "glass-pill-accent text-white",
+    turmeric: "glass-pill-accent text-white",
+    whatsapp: "glass-pill-accent text-white",
+    secondary: "glass-pill-white text-[#0d1220]",
+    ghost: "bg-transparent text-[#0d1220] hover:bg-white/60",
+    outline: "bg-white/55 text-[#0d1220] border border-white/90 hover:bg-white/80",
+    link: "bg-transparent text-[#0071e3] hover:text-[#0058b3] hover:underline p-0 min-h-0 inline-flex items-center gap-1 underline-offset-[3px]",
   }[variant];
 
-  const combinedClasses = `${baseClasses} ${variantClasses === "link" ? "" : sizeClasses} ${variantClasses} ${className}`;
+  const combinedClasses = `${baseClasses} ${variant === "link" ? "" : sizeClasses} ${variantClasses} ${className}`;
 
   if (href) {
     if (

@@ -13,46 +13,47 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="py-12 md:py-24 relative overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
-        <Breadcrumb items={[{ label: "Our Work" }]} className="mb-10" />
+    <div className="py-8 sm:py-12 relative">
+      <div className="lg-container">
+        <Breadcrumb items={[{ label: "Our Work" }]} className="mb-6" />
 
-        <div className="max-w-3xl mb-16">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff] block mb-3">
-            Portfolio &bull; Verified Live
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[var(--foreground)] tracking-[-0.035em] leading-[1.08]">
+        <div className="max-w-3xl mb-8 sm:mb-10">
+          <span className="lg-kicker mb-2">Portfolio &bull; Verified Live</span>
+          <h1 className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold text-[#0d1220] tracking-[-0.04em] leading-[1.06]">
             Software built for Gujarat businesses.
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-[var(--muted-text)] leading-relaxed prose-readable font-normal">
-            No mockups of imaginary brands. Every project below is live on the internet, built for an active business owner, and tested on mobile networks.
+          <p className="mt-3.5 prose-justify text-[0.95rem] sm:text-[1.02rem] text-[#374157] leading-[1.6] prose-readable">
+            No mockups of imaginary brands. Every project below is live on the internet, built for an active business owner, and tested on real mobile networks.
           </p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-          {projectsData.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+        <div className="glass-tray mb-8">
+          <div className="bento-grid-3">
+            {projectsData.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
         </div>
 
-        {/* Bottom Banner */}
-        <div className="rounded-3xl bg-[var(--surface-sunken)] border border-[var(--line)] p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-[var(--foreground)] tracking-tight mb-2">
-              Interested in a similar build for your business?
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--muted-text)] max-w-lg leading-relaxed font-normal">
-              Message founder Aryan directly on WhatsApp. We can discuss your business niche and deliver a finished site in 7 to 10 days.
-            </p>
-          </div>
+        <div className="glass-tray">
+          <div className="glass-card-opaque p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div>
+              <h2 className="text-[1.35rem] sm:text-[1.55rem] font-extrabold text-[#0d1220] tracking-[-0.032em] mb-1.5">
+                Interested in a similar build for your business?
+              </h2>
+              <p className="text-[0.86rem] text-[#374157] max-w-lg leading-[1.56]">
+                Message founder Aryan directly on WhatsApp. We can discuss your niche and deliver a finished site in 7 to 10 days.
+              </p>
+            </div>
 
-          <WhatsAppCTA
-            size="md"
-            label="Chat on WhatsApp"
-            message="Hi Aryan, I saw your live projects on ForbTech and want to discuss building something similar for my business."
-            className="shrink-0"
-          />
+            <WhatsAppCTA
+              size="lg"
+              variant="accent"
+              label="Chat on WhatsApp"
+              message="Hi Aryan, I saw your live projects on ForbTech and want to discuss building something similar for my business."
+              className="shrink-0"
+            />
+          </div>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 export interface SiteConfig {
   brandName: string;
+  legalName: string;
   tagline: string;
   description: string;
   founderName: string;
@@ -17,11 +18,13 @@ export interface SiteConfig {
   serviceArea: string;
   openingHours: string;
   siteUrl: string;
+  githubRepo: string;
   stats: {
     projectsCompleted: number;
     projectText: string;
     turnaroundDays: string;
     codeOwnership: string;
+    uptimeSla: string;
   };
   socials: {
     linkedin?: string;
@@ -33,33 +36,38 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   brandName: "ForbTech",
-  tagline: "High-Quality, Budget-Friendly Digital Solutions for Gujarat Businesses",
+  legalName: "ForbTech Solutions",
+  tagline: "Enterprise-Grade Software Engineering, Cloud & Digital Growth Solutions",
   description:
-    "We build fast business websites, Google Business Profile rankings, and WhatsApp-ready digital shops for local clinics, restaurants, gyms, and stores in Gujarat. No jargon, transparent pricing, 100% code ownership.",
+    "Full-stack IT solutions partner delivering high-speed Next.js web platforms, Android/iOS mobile applications, Google Business Profile #1 rankings, AI & WhatsApp automation, and managed cloud infrastructure with 100% client code ownership.",
   founderName: "Aryan",
-  founderRole: "Founder & Lead Engineer",
+  founderRole: "Founder & Principal Solutions Architect",
   founderBio:
-    "Full-stack engineer based in Gujarat helping local business owners escape high marketplace commissions and get discovered on Google Maps and search.",
+    "Software engineer and IT systems architect based in Gujarat, helping enterprises and growing local businesses modernize operations with custom web platforms, mobile apps, Google Maps growth systems, and AI workflows.",
   email: "forbteck@gmail.com",
   phone: "+919023668571",
   phoneDisplay: "+91 90236 68571",
   whatsapp: "919023668571",
   whatsappDisplay: "+91 90236 68571",
-  whatsappPrefill: "Hi Aryan, I found ForbTech and would like to discuss a project for my business.",
+  whatsappPrefill:
+    "Hi Aryan, I visited ForbTech Solutions and would like to discuss a software, website, app, or IT infrastructure project.",
   addressLocality: "Ahmedabad & Gandhinagar",
   addressRegion: "Gujarat",
   addressCountry: "India",
-  serviceArea: "Gujarat (Ahmedabad, Gandhinagar, Surat, Vadodara, Rajkot) & Global Clients",
+  serviceArea:
+    "Gujarat (Ahmedabad, Gandhinagar, Surat, Vadodara, Rajkot), Pan-India & Global Clients",
   openingHours: "Mon - Sat: 9:00 AM - 7:00 PM IST",
-  siteUrl: "https://forb-tech-solutions.vercel.app", // Custom domain placeholder [DOMAIN]
+  siteUrl: "https://forb-tech-solutions.vercel.app",
+  githubRepo: "https://github.com/codewitharyan-01/Forb-Tech-solutions",
   stats: {
-    projectsCompleted: 6, // Verified live client projects
-    projectText: "6 Live Verified Projects",
+    projectsCompleted: 6,
+    projectText: "6+ Live Production Deployments",
     turnaroundDays: "7 Days Average",
     codeOwnership: "100% Full Ownership",
+    uptimeSla: "99.9% Edge Uptime",
   },
   socials: {
-    linkedin: "https://www.linkedin.com/in/aryan-forbtech", // Placeholder
+    linkedin: "https://www.linkedin.com/in/aryan-forbtech",
     github: "https://github.com/codewitharyan-01",
   },
 };

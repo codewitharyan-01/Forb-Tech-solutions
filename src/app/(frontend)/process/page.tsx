@@ -1,14 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { WhatsAppCTA } from "@/components/ui/WhatsAppCTA";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Check } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Our Transparent 4-Step Process & Timeline",
+  title: "Our Transparent 4-Step Delivery Process | ForbTech Solutions",
   description:
-    "See how we take your project from an idea to live on Google in 7 to 10 days. Clear deliverables, client checklist, and communication rules.",
+    "See how ForbTech Solutions takes software, websites, apps, and Google Maps SEO from discovery to production launch in 7 to 10 days.",
 };
 
 const processStages = [
@@ -16,186 +17,204 @@ const processStages = [
     step: "01",
     title: "Discovery",
     timeline: "Day 1",
-    headline: "Understanding your business goals and customer type",
-    desc: "A 15-minute conversation on WhatsApp to understand who your customers are, your core services, and your target locality in Gujarat. No pitch decks or sales friction.",
+    color: "#0071e3",
+    headline: "Aligning business goals, architecture & KPIs",
+    desc: "A focused 15-minute brief on WhatsApp or call to map your target audience, service lines, and technical requirements with zero corporate bloat.",
     clientProvides: [
-      "Business name and physical/service locality",
-      "Phone numbers for customer calls and WhatsApp inquiries",
-      "List of primary services or products offered",
+      "Business profile, target cities & service scope",
+      "Primary phone numbers & WhatsApp routing",
+      "Reference products or feature expectations",
     ],
     clientReceives: [
-      "Clarity on whether a 1-page site, multi-page site, or e-commerce catalog is right for you",
-      "Immediate ballpark pricing estimate",
+      "Recommended technical stack (web, app, AI, or Maps)",
+      "Immediate ballpark investment & timeline estimate",
     ],
   },
   {
     step: "02",
     title: "Blueprint",
     timeline: "Day 2",
-    headline: "Locking in exact deliverables and fixed pricing",
-    desc: "We define every page, component, and deliverable in plain language. Once you review and approve this blueprint, you transfer the 50% project advance.",
+    color: "#5e5ce6",
+    headline: "Locking deliverables, milestones & fixed price",
+    desc: "Every screen, integration, and SLA deliverable is documented in plain English. Development commences upon approval of this fixed scope.",
     clientProvides: [
-      "Approval of the scope blueprint",
-      "High-resolution photos of your clinic/shop/products",
+      "Sign-off on the scope blueprint",
+      "Brand photos, logo & service pricing details",
       "50% project advance deposit",
     ],
     clientReceives: [
-      "Signed scope agreement with locked launch date",
-      "Checklist of all milestone deliverables",
+      "Fixed-price agreement with locked delivery date",
+      "Clear milestone breakdown & checklist",
     ],
   },
   {
     step: "03",
-    title: "Build & Test",
+    title: "Build & QA",
     timeline: "Day 3 - 6",
-    headline: "Handcrafted code tested for Indian 4G speed",
-    desc: "We build your website using modern Next.js and Tailwind CSS. We optimize every image, hook up WhatsApp buttons, configure Google Maps schemas, and provide you with a private live staging link.",
+    color: "#d97706",
+    headline: "Handcrafted engineering tuned for real mobile networks",
+    desc: "We engineer your platform with Next.js, Tailwind CSS, local schema, and WhatsApp/API integrations, then share a private live staging link to inspect on your phone.",
     clientProvides: [
-      "Feedback on the private preview link tested directly on your phone",
-      "Any minor text or pricing adjustments",
+      "Feedback on the interactive staging preview",
+      "Any minor copy, image, or pricing refinements",
     ],
     clientReceives: [
-      "Private live preview link to test on your phone",
-      "Sub-2s mobile load speed report",
-      "Interactive WhatsApp and call button verification",
+      "Private staging URL accessible on any smartphone",
+      "Sub-2s 4G performance & responsive verification",
+      "Verified call, WhatsApp, and form conversion flows",
     ],
   },
   {
     step: "04",
-    title: "Launch",
+    title: "Launch & Handover",
     timeline: "Day 7",
-    headline: "Live to the world with full ownership transfer",
-    desc: "Once you approve the preview, we connect your custom domain name, configure SSL security, submit the sitemap to Google Search Console, and hand over 100% of credentials.",
+    color: "#0fa37c",
+    headline: "Production deployment with 100% ownership transfer",
+    desc: "Upon final approval, we connect your custom domain, harden SSL/DNS, submit sitemaps to Google Search Console, and transfer full code and cloud ownership.",
     clientProvides: [
-      "Final approval of the live website",
-      "Remaining 50% project balance",
+      "Final sign-off on the production staging site",
+      "Remaining 50% milestone balance",
     ],
     clientReceives: [
-      "Live website accessible worldwide on your domain",
-      "Google Search Console & Google Maps verification submission",
-      "100% source code repository transferred to your private GitHub",
-      "30 to 60 days of complimentary post-launch support",
+      "Live production launch on your custom domain",
+      "Google Search Console & Maps profile verification",
+      "100% source code repository transferred to GitHub",
+      "30 to 60 days complimentary post-launch warranty",
     ],
   },
 ];
 
 export default function ProcessPage() {
   return (
-    <div className="py-12 md:py-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <Breadcrumb items={[{ label: "Process" }]} className="mb-10" />
+    <div className="py-8 sm:py-12 relative">
+      <div className="lg-container">
+        <Breadcrumb items={[{ label: "Process" }]} className="mb-6" />
 
-        <div className="max-w-3xl mb-16">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff] block mb-3">
-            Predictable Milestones &bull; 7-Day Turnaround
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[var(--foreground)] tracking-[-0.035em] leading-[1.08]">
-            From concept to live on Google.
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-[var(--muted-text)] leading-relaxed prose-readable font-normal">
-            No corporate bureaucracy, no months of waiting. Here is exactly what happens from our first conversation to the day your business goes live on Google.
-          </p>
+        <div className="glass-tray mb-10">
+          <div className="bento-grid-main items-center">
+            <div className="glass-card-strong p-6 sm:p-8">
+              <span className="lg-kicker mb-2">Predictable Milestones &bull; 7-Day Agile</span>
+              <h1 className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold text-[#0d1220] tracking-[-0.04em] leading-[1.06] mb-4">
+                From concept to production on Google.
+              </h1>
+              <p className="prose-justify text-[0.95rem] text-[#374157] leading-[1.6]">
+                No corporate delays, no opaque agency timelines. Here is the exact 4-stage engineering roadmap we execute from our first chat to your live launch and full source-code handover.
+              </p>
+            </div>
+            <div className="glass-card-opaque p-3">
+              <div className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden">
+                <Image
+                  src="/images/solutions-ecosystem.jpg"
+                  alt="Connected cloud, mobile, web, and local map engineering architecture"
+                  fill
+                  sizes="(max-width: 1080px) 100vw, 520px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* 4 Process Stages */}
-        <div className="space-y-10 mb-24">
+        <div className="space-y-4 mb-12">
           {processStages.map((stage) => (
-            <div
-              key={stage.step}
-              className="p-8 sm:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] pb-6 mb-6">
-                <div>
-                  <span className="text-xs font-semibold text-[var(--muted-text)] block mb-1">
-                    Stage {stage.step} &bull; {stage.timeline}
+            <div key={stage.step} className="glass-tray">
+              <div className="glass-card-strong p-6 sm:p-8">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#0d1220]/8 pb-5 mb-5">
+                  <div>
+                    <span
+                      className="lg-kicker block mb-1 tabular-nums"
+                      style={{ color: stage.color }}
+                    >
+                      Stage {stage.step} &bull; {stage.timeline}
+                    </span>
+                    <h2 className="text-[1.45rem] font-extrabold text-[#0d1220] tracking-[-0.03em]">
+                      {stage.title}
+                    </h2>
+                  </div>
+                  <span className="text-[0.76rem] font-bold px-3.5 py-1.5 rounded-full bg-white/80 border border-white text-[#374157] self-start sm:self-center">
+                    {stage.headline}
                   </span>
-                  <h2 className="text-2xl font-semibold text-[var(--foreground)] tracking-tight">
-                    {stage.title}
-                  </h2>
-                </div>
-                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--surface-sunken)] border border-[var(--line)] text-[var(--muted-text)] self-start sm:self-center">
-                  {stage.headline}
-                </span>
-              </div>
-
-              <p className="text-sm text-[var(--foreground)] leading-relaxed mb-8 font-normal">
-                {stage.desc}
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-[var(--line)]">
-                <div className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)]">
-                  <span className="text-xs font-semibold text-[var(--foreground)] block mb-3">
-                    What we need from you:
-                  </span>
-                  <ul className="space-y-2 text-xs text-[var(--muted-text)]">
-                    {stage.clientProvides.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[var(--foreground)]">&bull;</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)]">
-                  <span className="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] block mb-3">
-                    What you receive:
-                  </span>
-                  <ul className="space-y-2 text-xs text-[var(--foreground)]">
-                    {stage.clientReceives.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#34c759] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <p className="prose-justify text-[0.9rem] text-[#374157] leading-[1.6] mb-6">
+                  {stage.desc}
+                </p>
+
+                <div className="bento-grid-2">
+                  <div className="glass-well p-5">
+                    <span className="lg-kicker text-[#606d85] block mb-3">
+                      What we need from you
+                    </span>
+                    <ul className="space-y-2 text-[0.82rem] text-[#374157]">
+                      {stage.clientProvides.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="font-bold text-[#0d1220]">&bull;</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="glass-subwidget p-5">
+                    <span
+                      className="lg-kicker block mb-3"
+                      style={{ color: stage.color }}
+                    >
+                      What you receive
+                    </span>
+                    <ul className="space-y-2 text-[0.82rem] text-[#0d1220] font-medium">
+                      {stage.clientReceives.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <Check className="w-4 h-4 text-[#0fa37c] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Communication Rules */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)] mb-20">
+        <div className="glass-tray mb-10">
           <SectionHeader
-            eyebrow="Standards"
-            title="Our communication standards."
-            align="left"
-            className="mb-8"
+            eyebrow="Communication SLA"
+            title="Our operating standards."
+            className="px-2 pt-2"
           />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-            <div className="p-6 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)]">
-              <h3 className="font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                Direct WhatsApp Channel
+          <div className="bento-grid-3">
+            <div className="glass-card-strong p-6">
+              <h3 className="text-[1.06rem] font-extrabold text-[#0d1220] mb-2">
+                Direct WhatsApp Line
               </h3>
-              <p className="text-xs text-[var(--muted-text)] leading-relaxed font-normal">
-                You communicate directly with Aryan. No account managers or delayed email threads.
+              <p className="prose-justify text-[0.82rem] text-[#374157] leading-[1.56]">
+                Communicate directly with principal architect Aryan without slow ticket queues or middlemen.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)]">
-              <h3 className="font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                Daily Progress Visibility
+            <div className="glass-card-strong p-6">
+              <h3 className="text-[1.06rem] font-extrabold text-[#0d1220] mb-2">
+                Live Staging Previews
               </h3>
-              <p className="text-xs text-[var(--muted-text)] leading-relaxed font-normal">
-                Regular staging previews so you can test updates directly on your smartphone.
+              <p className="prose-justify text-[0.82rem] text-[#374157] leading-[1.56]">
+                Continuous staging URLs so you test every layout and workflow live on your own phone.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)]">
-              <h3 className="font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                24-Hour Resolution
+            <div className="glass-card-strong p-6">
+              <h3 className="text-[1.06rem] font-extrabold text-[#0d1220] mb-2">
+                24-Hour Turnaround
               </h3>
-              <p className="text-xs text-[var(--muted-text)] leading-relaxed font-normal">
-                Text or photo adjustments requested during the support window are addressed within 24 hours.
+              <p className="prose-justify text-[0.82rem] text-[#374157] leading-[1.56]">
+                Copy, pricing, or media adjustments requested during warranty are pushed within 24 hours.
               </p>
             </div>
           </div>
         </div>
 
-        {/* CTA */}
         <div className="text-center">
           <WhatsAppCTA
             size="lg"
+            variant="accent"
             label="Start with Stage 01"
             message="Hi Aryan, I'd like to start Discovery for my business."
           />

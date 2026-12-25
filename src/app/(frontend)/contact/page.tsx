@@ -7,129 +7,110 @@ import { WhatsAppCTA } from "@/components/ui/WhatsAppCTA";
 import { Phone, Mail, MapPin, Clock, Check } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact & Free Quote Request",
+  title: "Contact & Free Quote Request | ForbTech Solutions",
   description:
-    "Contact founder Aryan at ForbTech for a fixed-price website or Google Business Profile quote. Direct WhatsApp chat, phone, and Gujarat service area.",
+    "Contact founder Aryan at ForbTech Solutions for fixed-price software, web, mobile app, AI automation, or Google Business Profile engineering.",
 };
 
 export default function ContactPage() {
   return (
-    <div className="py-12 md:py-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <Breadcrumb items={[{ label: "Contact" }]} className="mb-10" />
+    <div className="py-8 sm:py-12 relative">
+      <div className="lg-container">
+        <Breadcrumb items={[{ label: "Contact" }]} className="mb-6" />
 
-        <div className="max-w-3xl mb-16">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff] block mb-3">
-            Direct Founder Contact
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[var(--foreground)] tracking-[-0.035em] leading-[1.08]">
-            Start a project or request a quote.
+        <div className="max-w-3xl mb-8 sm:mb-10">
+          <span className="lg-kicker mb-2">Direct Founder Contact</span>
+          <h1 className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold text-[#0d1220] tracking-[-0.04em] leading-[1.06]">
+            Start a project or request a technical blueprint.
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-[var(--muted-text)] leading-relaxed prose-readable font-normal">
-            Communicate directly with founder Aryan. No sales representatives, automated loops, or corporate delays. We reply within 24 hours.
+          <p className="mt-3.5 prose-justify text-[0.95rem] sm:text-[1.02rem] text-[#374157] leading-[1.6] prose-readable">
+            Communicate directly with founder &amp; lead architect Aryan. Zero sales pressure, transparent scope, and a clear fixed proposal within 24 hours.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Details */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="rounded-3xl bg-[var(--surface)] border border-[var(--line)] p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-6">
-              <h2 className="text-lg font-semibold text-[var(--foreground)] tracking-tight border-b border-[var(--line)] pb-4">
-                Direct Contact
-              </h2>
+        <div className="glass-tray">
+          <div className="bento-grid-main items-start">
+            <div className="space-y-4">
+              <div className="glass-card-strong p-6 sm:p-7 space-y-5">
+                <h2 className="text-[1.2rem] font-extrabold text-[#0d1220] tracking-[-0.03em] border-b border-[#0d1220]/8 pb-3.5">
+                  Direct Channels
+                </h2>
 
-              <div className="space-y-6 text-sm">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-full bg-[var(--surface-sunken)] flex items-center justify-center shrink-0 border border-[var(--line)]">
-                    <Phone className="w-4 h-4 text-[var(--foreground)]" />
+                <div className="space-y-4 text-[0.86rem]">
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-full glass-subwidget flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4 text-[#0071e3]" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-[#0d1220] text-[0.84rem]">WhatsApp &amp; Phone</h3>
+                      <p className="text-[0.76rem] text-[#606d85]">{siteConfig.openingHours}</p>
+                      <a
+                        href={`tel:${siteConfig.phone}`}
+                        className="text-[0.82rem] font-bold text-[#0071e3] hover:underline block mt-0.5 tabular-nums"
+                      >
+                        {siteConfig.phoneDisplay}
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-medium text-[var(--foreground)] text-xs">WhatsApp &amp; Phone</h3>
-                    <p className="text-xs text-[var(--muted-text)] mt-0.5">
-                      Mon &ndash; Sat, 9:00 AM &ndash; 7:00 PM IST
-                    </p>
-                    <a
-                      href={`tel:${siteConfig.phone}`}
-                      className="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] hover:underline block mt-1"
-                    >
-                      {siteConfig.phoneDisplay}
-                    </a>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-full glass-subwidget flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4 text-[#5e5ce6]" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-[#0d1220] text-[0.84rem]">Email</h3>
+                      <p className="text-[0.76rem] text-[#606d85]">For RFQs &amp; technical documents</p>
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="text-[0.82rem] font-bold text-[#5e5ce6] hover:underline block mt-0.5"
+                      >
+                        {siteConfig.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-full glass-subwidget flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4 text-[#0fa37c]" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-[#0d1220] text-[0.84rem]">Base &amp; Coverage</h3>
+                      <p className="text-[0.8rem] text-[#374157]">{siteConfig.addressLocality}, Gujarat</p>
+                      <p className="text-[0.74rem] text-[#606d85] mt-0.5">{siteConfig.serviceArea}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-full glass-subwidget flex items-center justify-center shrink-0">
+                      <Clock className="w-4 h-4 text-[#d97706]" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-[#0d1220] text-[0.84rem]">Response SLA</h3>
+                      <p className="text-[0.78rem] text-[#374157]">Within 24 hours with fixed scope</p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-full bg-[var(--surface-sunken)] flex items-center justify-center shrink-0 border border-[var(--line)]">
-                    <Mail className="w-4 h-4 text-[var(--foreground)]" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-[var(--foreground)] text-xs">Email</h3>
-                    <p className="text-xs text-[var(--muted-text)] mt-0.5">
-                      For formal RFQs and requirement documents
-                    </p>
-                    <a
-                      href={`mailto:${siteConfig.email}`}
-                      className="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] hover:underline block mt-1"
-                    >
-                      {siteConfig.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-full bg-[var(--surface-sunken)] flex items-center justify-center shrink-0 border border-[var(--line)]">
-                    <MapPin className="w-4 h-4 text-[var(--foreground)]" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-[var(--foreground)] text-xs">Base &amp; Service Area</h3>
-                    <p className="text-xs text-[var(--muted-text)] mt-0.5">
-                      {siteConfig.addressLocality}, Gujarat, India
-                    </p>
-                    <span className="text-[11px] text-[var(--muted-text)] block mt-0.5">
-                      Serving Ahmedabad, Gandhinagar, Surat, Vadodara, Rajkot &amp; worldwide.
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-full bg-[var(--surface-sunken)] flex items-center justify-center shrink-0 border border-[var(--line)]">
-                    <Clock className="w-4 h-4 text-[var(--foreground)]" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-[var(--foreground)] text-xs">Business Hours</h3>
-                    <p className="text-xs text-[var(--muted-text)] mt-0.5">
-                      {siteConfig.openingHours}
-                    </p>
-                  </div>
-                </div>
+                <WhatsAppCTA size="md" variant="primary" label="Message on WhatsApp" className="w-full" />
               </div>
 
-              <div className="pt-4 border-t border-[var(--line)]">
-                <WhatsAppCTA size="md" label="Message on WhatsApp" className="w-full" />
+              <div className="glass-well p-5 space-y-2.5 text-[0.8rem] text-[#374157]">
+                <span className="font-bold text-[#0d1220] block">What happens next</span>
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-[#0fa37c] shrink-0" />
+                  <span>We review your scope and target market.</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-[#0071e3] shrink-0" />
+                  <span>Receive an itemized blueprint &amp; fixed quote in 24h.</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-[#5e5ce6] shrink-0" />
+                  <span>Zero sales pressure. 100% client IP ownership.</span>
+                </div>
               </div>
             </div>
 
-            {/* Checklist */}
-            <div className="p-6 rounded-3xl bg-[var(--surface-sunken)] border border-[var(--line)] space-y-3 text-xs text-[var(--muted-text)]">
-              <span className="font-semibold text-[var(--foreground)] block">
-                What to expect:
-              </span>
-              <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#34c759]" />
-                <span>We review your requirements and target audience.</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#34c759]" />
-                <span>You receive a scope blueprint and fixed price within 24h.</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#34c759]" />
-                <span>Zero sales pressure. 100% decision is yours.</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Form */}
-          <div className="lg:col-span-7">
             <QuoteForm />
           </div>
         </div>

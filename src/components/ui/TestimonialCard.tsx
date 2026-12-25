@@ -9,33 +9,30 @@ interface TestimonialCardProps {
 
 export function TestimonialCard({ testimonial }: TestimonialCardProps) {
   return (
-    <div className="flex flex-col justify-between rounded-3xl bg-[var(--surface)] border border-[var(--line)] p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.07)] transition-all duration-300">
+    <div className="glass-card-strong p-6 flex flex-col justify-between gap-6">
       <div>
-        {/* Rating and Verified Badge */}
-        <div className="flex items-center justify-between gap-2 mb-6">
-          <div className="flex items-center text-[#ff9500]">
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-0.5 text-[#d97706]">
             {[...Array(testimonial.rating)].map((_, i) => (
               <Star key={i} className="w-3.5 h-3.5 fill-current" />
             ))}
           </div>
-          <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[var(--surface-sunken)] border border-[var(--line)] text-[var(--muted-text)]">
-            Verified Client
+          <span className="text-[0.68rem] font-bold px-2.5 py-0.5 rounded-full bg-[#0fa37c]/11 text-[#0b7a5d] border border-[#0fa37c]/20 whitespace-nowrap">
+            Verified
           </span>
         </div>
 
-        {/* Full Quote */}
-        <p className="text-base text-[var(--foreground)] leading-relaxed mb-8 font-normal">
+        <p className="prose-justify text-[0.88rem] text-[#0d1220] leading-[1.6] font-normal">
           &ldquo;{testimonial.quote}&rdquo;
         </p>
       </div>
 
-      {/* Author and Project Link */}
-      <div className="pt-6 border-t border-[var(--line)] flex items-center justify-between">
-        <div>
-          <p className="text-sm font-semibold text-[var(--foreground)] tracking-tight">
+      <div className="pt-4 border-t border-[#0d1220]/8 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[0.86rem] font-bold text-[#0d1220] tracking-[-0.015em] truncate">
             {testimonial.name}
           </p>
-          <p className="text-xs text-[var(--muted-text)] font-normal">
+          <p className="text-[0.74rem] text-[#606d85] truncate">
             {testimonial.business} &bull; {testimonial.location}
           </p>
         </div>
@@ -43,11 +40,10 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
         {testimonial.projectSlug && (
           <Link
             href={`/work/${testimonial.projectSlug}`}
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline"
-            title="View live project case study"
+            className="lg-tap group shrink-0 inline-flex items-center gap-0.5 text-[0.76rem] font-bold text-[#0071e3] hover:text-[#0058b3] whitespace-nowrap"
           >
             <span>Case study</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3.5 h-3.5 lg-arrow" />
           </Link>
         )}
       </div>

@@ -4,8 +4,35 @@ import React, { useState } from "react";
 import { WhatsAppCTA } from "./WhatsAppCTA";
 import { Check } from "lucide-react";
 
+const businessTypes = [
+  "Clinic / Doctor",
+  "Restaurant / Cafe",
+  "Gym / Fitness",
+  "Retail Shop",
+  "Manufacturer / B2B",
+  "Other Service",
+];
+
+const scopes = [
+  {
+    id: "starter",
+    title: "Starter Shopfront",
+    desc: "Fast 1-page site for Google discovery & direct calls.",
+  },
+  {
+    id: "growth",
+    title: "Growth Multi-Page",
+    desc: "Service funnels, gallery & local Maps SEO ranking.",
+  },
+  {
+    id: "custom",
+    title: "Custom App / Portal",
+    desc: "WhatsApp catalog store, portal or web application.",
+  },
+];
+
 export function CostEstimator() {
-  const [businessType, setBusinessType] = useState("Clinic / Healthcare");
+  const [businessType, setBusinessType] = useState(businessTypes[0]);
   const [scope, setScope] = useState("starter");
   const [needGbp, setNeedGbp] = useState(true);
   const [needEmail, setNeedEmail] = useState(false);
@@ -36,156 +63,145 @@ export function CostEstimator() {
   const prefilledText = `Hi Aryan, I used the ForbTech price estimator for my ${businessType}. Looking for a ${recommendedTier} with ${needGbp ? "Google Maps setup" : "no extra Maps"} and ${needEmail ? "business email" : "no email"}. Estimated range was ₹${minPrice.toLocaleString("en-IN")} - ₹${maxPrice.toLocaleString("en-IN")}. Can we discuss a fixed quote?`;
 
   return (
-    <div className="w-full max-w-3xl mx-auto rounded-3xl bg-[var(--surface)] border border-[var(--line)] p-8 sm:p-10 shadow-lg text-left">
-      <div className="mb-8">
-        <span className="text-xs font-semibold tracking-wider text-[#0071e3] dark:text-[#2997ff] uppercase block mb-1">
-          Interactive Calculator
-        </span>
-        <h3 className="text-2xl sm:text-3xl font-semibold text-[var(--foreground)] tracking-[-0.02em]">
-          Scope &amp; Investment Estimator
-        </h3>
-        <p className="text-sm text-[var(--muted-text)] mt-1 font-normal">
-          Select your requirements to see an immediate transparent price range.
-        </p>
-      </div>
+    <div className="glass-tray text-left">
+      <div className="bento-grid-main">
+        {/* LEFT: Configurator Capsule */}
+        <div className="glass-card-strong p-5 sm:p-7 space-y-6">
+          <div>
+            <span className="lg-kicker mb-2">1. Business type</span>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {businessTypes.map((type) => {
+                const active = businessType === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setBusinessType(type)}
+                    className={`lg-tap px-3 min-h-[42px] rounded-full text-[0.76rem] font-semibold cursor-pointer text-center ${
+                      active
+                        ? "glass-pill-dark text-white"
+                        : "glass-pill-white text-[#374157]"
+                    }`}
+                  >
+                    {type}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-      <div className="space-y-8">
-        {/* Step 1 */}
-        <div>
-          <span className="text-xs font-semibold text-[var(--foreground)] uppercase tracking-wider block mb-3">
-            1. Select your business type
-          </span>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {[
-              "Clinic / Doctor",
-              "Restaurant / Cafe",
-              "Gym / Fitness",
-              "Retail Shop",
-              "Manufacturer / B2B",
-              "Other Service",
-            ].map((type) => (
-              <button
-                key={type}
-                type="button"
-                onClick={() => setBusinessType(type)}
-                className={`px-4 py-2 text-xs font-medium rounded-full transition-all duration-200 cursor-pointer ${
-                  businessType === type
-                    ? "bg-[var(--foreground)] text-[var(--background)] shadow-sm"
-                    : "bg-[var(--surface-sunken)] border border-[var(--line)] text-[var(--muted-text)] hover:text-[var(--foreground)]"
-                }`}
-              >
-                {type}
-              </button>
-            ))}
+          <div>
+            <span className="lg-kicker mb-2" style={{ color: "#5e5ce6" }}>
+              2. Primary digital scope
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {scopes.map((item) => {
+                const active = scope === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setScope(item.id)}
+                    className={`lg-tap p-4 text-left rounded-[20px] border cursor-pointer transition-colors ${
+                      active
+                        ? "glass-card-opaque border-[#0071e3]/50"
+                        : "bg-white/45 border-white/80 hover:bg-white/70"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="font-bold text-[0.84rem] text-[#0d1220]">
+                        {item.title}
+                      </span>
+                      {active && (
+                        <span className="w-5 h-5 rounded-full bg-[#0071e3] text-white inline-flex items-center justify-center shrink-0">
+                          <Check className="w-3 h-3" />
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[0.74rem] text-[#606d85] leading-[1.45] block">
+                      {item.desc}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <span className="lg-kicker mb-2" style={{ color: "#0fa37c" }}>
+              3. Optional add-ons
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label className="lg-tap flex items-center gap-3 p-3.5 rounded-[18px] glass-subwidget cursor-pointer text-[0.78rem] select-none min-h-[48px]">
+                <input
+                  type="checkbox"
+                  checked={needGbp}
+                  onChange={(e) => setNeedGbp(e.target.checked)}
+                  className="w-4 h-4 rounded accent-[#0071e3] shrink-0"
+                />
+                <span className="text-[#0d1220] font-semibold">
+                  Google Maps Ranking (+₹3,000)
+                </span>
+              </label>
+
+              <label className="lg-tap flex items-center gap-3 p-3.5 rounded-[18px] glass-subwidget cursor-pointer text-[0.78rem] select-none min-h-[48px]">
+                <input
+                  type="checkbox"
+                  checked={needEmail}
+                  onChange={(e) => setNeedEmail(e.target.checked)}
+                  className="w-4 h-4 rounded accent-[#0071e3] shrink-0"
+                />
+                <span className="text-[#0d1220] font-semibold">
+                  Domain Email Suite (+₹2,000)
+                </span>
+              </label>
+            </div>
           </div>
         </div>
 
-        {/* Step 2 */}
-        <div>
-          <span className="text-xs font-semibold text-[var(--foreground)] uppercase tracking-wider block mb-3">
-            2. Primary digital scope
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button
-              type="button"
-              onClick={() => setScope("starter")}
-              className={`p-5 text-left rounded-2xl border transition-all duration-200 cursor-pointer ${
-                scope === "starter"
-                  ? "bg-[var(--surface)] border-[#0071e3] ring-1 ring-[#0071e3]/40 shadow-sm"
-                  : "bg-[var(--surface-sunken)] border-[var(--line)] text-[var(--muted-text)]"
-              }`}
-            >
-              <span className="font-semibold text-sm text-[var(--foreground)] block">Starter Shopfront</span>
-              <span className="text-xs text-[var(--muted-text)] mt-1.5 block font-normal leading-relaxed">
-                1-Page fast site for Google search discovery &amp; phone calls.
-              </span>
-            </button>
+        {/* RIGHT: Live Estimate Output Capsule */}
+        <div className="glass-card-opaque p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0071e3]/11 text-[#0058b3] text-[0.72rem] font-bold mb-5">
+              <span>Live Estimate</span>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => setScope("growth")}
-              className={`p-5 text-left rounded-2xl border transition-all duration-200 cursor-pointer ${
-                scope === "growth"
-                  ? "bg-[var(--surface)] border-[#0071e3] ring-1 ring-[#0071e3]/40 shadow-sm"
-                  : "bg-[var(--surface-sunken)] border-[var(--line)] text-[var(--muted-text)]"
-              }`}
-            >
-              <span className="font-semibold text-sm text-[var(--foreground)] block">Growth Multi-Page</span>
-              <span className="text-xs text-[var(--muted-text)] mt-1.5 block font-normal leading-relaxed">
-                Dedicated service funnels, gallery, and Maps SEO ranking.
-              </span>
-            </button>
+            <span className="text-[0.72rem] font-bold uppercase tracking-[0.06em] text-[#606d85] block">
+              Ballpark Investment Range
+            </span>
+            <div className="text-[clamp(1.85rem,3.4vw,2.65rem)] font-extrabold tracking-[-0.04em] text-[#0d1220] leading-[1.08] mt-1.5 tabular-nums">
+              ₹{minPrice.toLocaleString("en-IN")} &ndash; ₹{maxPrice.toLocaleString("en-IN")}
+            </div>
 
-            <button
-              type="button"
-              onClick={() => setScope("custom")}
-              className={`p-5 text-left rounded-2xl border transition-all duration-200 cursor-pointer ${
-                scope === "custom"
-                  ? "bg-[var(--surface)] border-[#0071e3] ring-1 ring-[#0071e3]/40 shadow-sm"
-                  : "bg-[var(--surface-sunken)] border-[var(--line)] text-[var(--muted-text)]"
-              }`}
-            >
-              <span className="font-semibold text-sm text-[var(--foreground)] block">Custom App / Portal</span>
-              <span className="text-xs text-[var(--muted-text)] mt-1.5 block font-normal leading-relaxed">
-                WhatsApp catalog store, portal, or bespoke web application.
-              </span>
-            </button>
+            <div className="glass-well p-4 mt-5 space-y-2 text-[0.8rem]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#606d85] font-medium">Recommended</span>
+                <span className="text-[#0d1220] font-bold text-right">{recommendedTier}</span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#606d85] font-medium">Business niche</span>
+                <span className="text-[#0d1220] font-bold text-right">{businessType}</span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#606d85] font-medium">Turnaround</span>
+                <span className="text-[#0fa37c] font-bold tabular-nums">7 Days Avg</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            <WhatsAppCTA
+              message={prefilledText}
+              label="Lock in Estimate on WhatsApp"
+              variant="accent"
+              size="lg"
+              className="w-full"
+            />
+            <p className="text-center text-[0.72rem] text-[#606d85]">
+              Fixed price confirmed before development begins. Zero lock-in.
+            </p>
           </div>
         </div>
-
-        {/* Step 3 */}
-        <div>
-          <span className="text-xs font-semibold text-[var(--foreground)] uppercase tracking-wider block mb-3">
-            3. Optional addons
-          </span>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <label className="flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--line)] bg-[var(--surface-sunken)] cursor-pointer text-xs select-none">
-              <input
-                type="checkbox"
-                checked={needGbp}
-                onChange={(e) => setNeedGbp(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#0071e3]"
-              />
-              <span className="text-[var(--foreground)] font-medium">
-                Google Business Profile / Maps Ranking Setup (+₹3,000)
-              </span>
-            </label>
-
-            <label className="flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--line)] bg-[var(--surface-sunken)] cursor-pointer text-xs select-none">
-              <input
-                type="checkbox"
-                checked={needEmail}
-                onChange={(e) => setNeedEmail(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#0071e3]"
-              />
-              <span className="text-[var(--foreground)] font-medium">
-                Professional Domain Email (@yourbrand.com) (+₹2,000)
-              </span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      {/* Result Section */}
-      <div className="mt-10 pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div>
-          <span className="text-xs text-[var(--muted-text)] uppercase tracking-wider block font-semibold">
-            Estimated Ballpark Range
-          </span>
-          <div className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--foreground)] mt-1">
-            ₹{minPrice.toLocaleString("en-IN")} &ndash; ₹{maxPrice.toLocaleString("en-IN")}
-          </div>
-          <p className="text-xs text-[var(--muted-text)] mt-1.5 font-normal">
-            Package: <span className="text-[var(--foreground)] font-semibold">{recommendedTier}</span> &bull; 7-day turnaround
-          </p>
-        </div>
-
-        <WhatsAppCTA
-          message={prefilledText}
-          label="Lock in This Estimate on WhatsApp"
-          size="lg"
-          className="shrink-0"
-        />
       </div>
     </div>
   );

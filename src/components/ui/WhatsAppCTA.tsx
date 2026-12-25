@@ -5,7 +5,7 @@ import { siteConfig } from "@/content/siteConfig";
 interface WhatsAppCTAProps {
   message?: string;
   label?: string;
-  variant?: "primary" | "pill" | "banner";
+  variant?: "primary" | "pill" | "banner" | "accent";
   size?: "sm" | "md" | "lg";
   className?: string;
   source?: string;
@@ -24,10 +24,17 @@ export function WhatsAppCTA({
   const whatsappUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodedText}`;
 
   const sizeClasses = {
-    sm: "px-4 py-1.5 text-xs gap-1.5 min-h-[34px]",
-    md: "px-5 py-2.5 text-sm gap-2 min-h-[42px]",
-    lg: "px-7 py-3 text-base gap-2.5 min-h-[48px]",
+    sm: "px-4 py-2 text-[0.78rem] gap-1.5 min-h-[38px]",
+    md: "px-5 py-2.5 text-[0.86rem] gap-2 min-h-[44px]",
+    lg: "px-6 py-3 text-[0.92rem] gap-2.5 min-h-[48px]",
   }[size];
+
+  const surfaceClass =
+    variant === "accent"
+      ? "glass-pill-accent text-white"
+      : variant === "pill"
+      ? "glass-pill-white text-[#0d1220]"
+      : "glass-pill-dark text-white";
 
   return (
     <a
@@ -35,9 +42,9 @@ export function WhatsAppCTA({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Direct WhatsApp chat with Aryan"
-      className={`inline-flex items-center justify-center rounded-full bg-[#1d1d1f] text-white hover:bg-[#333336] dark:bg-white dark:text-black dark:hover:bg-[#e5e5e7] font-medium shadow-xs transition-all duration-200 active:scale-[0.98] ${sizeClasses} ${className}`}
+      className={`lg-tap inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap ${surfaceClass} ${sizeClasses} ${className}`}
     >
-      <MessageCircle className="w-4 h-4 shrink-0 fill-current opacity-90" />
+      <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span>{label}</span>
     </a>
   );

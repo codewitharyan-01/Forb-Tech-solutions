@@ -1,23 +1,25 @@
 import React from "react";
 import Link from "next/link";
-import { siteConfig } from "@/content/siteConfig";
-import { servicesData } from "@/content/services";
-import { projectsData } from "@/content/projects";
 import { industriesData } from "@/content/industries";
 import { pricingPackages } from "@/content/pricing";
 import { testimonialsData } from "@/content/testimonials";
 import { faqsData } from "@/content/faqs";
 import { WhatsAppCTA } from "@/components/ui/WhatsAppCTA";
-import { Button } from "@/components/ui/Button";
 import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { CostEstimator } from "@/components/ui/CostEstimator";
 import { QuoteForm } from "@/components/ui/QuoteForm";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { AppleGlow } from "@/components/ui/AppleGlow";
 import { AppleDeviceFrame } from "@/components/ui/AppleDeviceFrame";
+import { LiveStatusPill } from "@/components/ui/LiveStatusPill";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { HeroCapabilityTabs } from "@/components/sections/HeroCapabilityTabs";
 import { AppleBentoGrid } from "@/components/sections/AppleBentoGrid";
+import { StudioShowcaseReel } from "@/components/sections/StudioShowcaseReel";
+import { EnterprisePractices } from "@/components/sections/EnterprisePractices";
+import { DeliveryPipelines } from "@/components/sections/DeliveryPipelines";
 import { AppleWorkShowcase } from "@/components/sections/AppleWorkShowcase";
+import { TechMarquee } from "@/components/sections/TechMarquee";
 import {
   ChevronRight,
   Check,
@@ -29,384 +31,507 @@ import {
   GraduationCap,
   Factory,
   ArrowRight,
-  Sparkles,
+  ShieldCheck,
+  Clock,
+  Zap,
 } from "lucide-react";
 
-const industryIcons: Record<string, React.ReactNode> = {
-  clinics: <Stethoscope className="w-5 h-5 text-[var(--foreground)]" />,
-  restaurants: <Utensils className="w-5 h-5 text-[var(--foreground)]" />,
-  gyms: <Dumbbell className="w-5 h-5 text-[var(--foreground)]" />,
-  ecommerce: <ShoppingBag className="w-5 h-5 text-[var(--foreground)]" />,
-  "real-estate": <Building2 className="w-5 h-5 text-[var(--foreground)]" />,
-  education: <GraduationCap className="w-5 h-5 text-[var(--foreground)]" />,
-  manufacturing: <Factory className="w-5 h-5 text-[var(--foreground)]" />,
+const industryMeta: Record<string, { icon: React.ReactNode; color: string; soft: string }> = {
+  clinics: {
+    icon: <Stethoscope className="w-4 h-4" />,
+    color: "#0071e3",
+    soft: "rgba(0, 113, 227, 0.11)",
+  },
+  restaurants: {
+    icon: <Utensils className="w-4 h-4" />,
+    color: "#d97706",
+    soft: "rgba(217, 119, 6, 0.12)",
+  },
+  gyms: {
+    icon: <Dumbbell className="w-4 h-4" />,
+    color: "#0fa37c",
+    soft: "rgba(15, 163, 124, 0.11)",
+  },
+  ecommerce: {
+    icon: <ShoppingBag className="w-4 h-4" />,
+    color: "#5e5ce6",
+    soft: "rgba(94, 92, 230, 0.11)",
+  },
+  "real-estate": {
+    icon: <Building2 className="w-4 h-4" />,
+    color: "#0071e3",
+    soft: "rgba(0, 113, 227, 0.11)",
+  },
+  education: {
+    icon: <GraduationCap className="w-4 h-4" />,
+    color: "#5e5ce6",
+    soft: "rgba(94, 92, 230, 0.11)",
+  },
+  manufacturing: {
+    icon: <Factory className="w-4 h-4" />,
+    color: "#e11d48",
+    soft: "rgba(225, 29, 72, 0.11)",
+  },
 };
+
+const processSteps = [
+  {
+    stage: "01",
+    title: "Discovery",
+    day: "Day 1",
+    color: "#0071e3",
+    desc: "A quick 15-minute brief to align architecture, target locality, and business KPIs.",
+  },
+  {
+    stage: "02",
+    title: "Blueprint",
+    day: "Day 2",
+    color: "#5e5ce6",
+    desc: "A fixed-price scope document listing every deliverable upfront. Work begins upon approval.",
+  },
+  {
+    stage: "03",
+    title: "Build & QA",
+    day: "Day 3–6",
+    color: "#d97706",
+    desc: "Handcrafted Next.js, app, and SEO engineering verified on a live preview link on your phone.",
+  },
+  {
+    stage: "04",
+    title: "Live Launch",
+    day: "Day 7 Live",
+    color: "#0fa37c",
+    desc: "Domain connected, Google search index submitted, and 100% source code ownership transferred.",
+  },
+];
 
 export default function HomePage() {
   const homeFaqs = faqsData.slice(0, 5);
 
   return (
-    <div className="flex flex-col relative">
-      {/* 1. CINEMATIC APPLE HERO SECTION */}
-      <section className="relative overflow-hidden pt-16 pb-20 md:pt-28 md:pb-36">
-        <AppleGlow />
+    <div className="flex flex-col relative pb-8">
+      {/* HERO BENTO TRAY */}
+      <section id="top" className="pt-5 sm:pt-7 pb-8 sm:pb-12">
+        <div className="lg-container">
+          <div className="glass-tray">
+            <div className="bento-grid-hero items-stretch">
+              {/* Left Hero Copy Capsule */}
+              <div className="glass-card-strong p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <LiveStatusPill />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          
-          {/* Micro Pill Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--line)] shadow-2xs mb-8">
-            <span className="w-2 h-2 rounded-full bg-[#0071e3] dark:bg-[#2997ff] animate-pulse" />
-            <span className="text-[11px] font-semibold tracking-wider uppercase text-[var(--muted-text)]">
-              Digital Engineering &bull; Gujarat, India
-            </span>
-          </div>
+                  <h1 className="text-[clamp(2.05rem,4.3vw,3.4rem)] font-extrabold text-[#0d1220] tracking-[-0.044em] leading-[1.03]">
+                    Software, Web &amp; IT Solutions Engineered to Scale.
+                  </h1>
 
-          {/* Cinematic Headline */}
-          <h1 className="text-5xl sm:text-7xl md:text-8xl font-semibold text-[var(--foreground)] tracking-[-0.04em] leading-[1.04] max-w-5xl mx-auto">
-            Websites engineered for business. Down to the millisecond.
-          </h1>
+                  <HeroCapabilityTabs />
+                </div>
 
-          {/* Large Subtext */}
-          <p className="mt-6 text-lg sm:text-xl md:text-2xl text-[var(--muted-text)] leading-relaxed max-w-3xl mx-auto font-normal">
-            Fast-loading business websites, Google Maps local dominance, and direct WhatsApp stores for clinics, restaurants, and shops across Gujarat.
-          </p>
-
-          {/* Apple Pill Actions */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <WhatsAppCTA
-              size="lg"
-              label="Chat with Founder on WhatsApp"
-              message="Hi Aryan, I'd like to discuss a website for my business."
-            />
-            <Link
-              href="#interactive-showcase"
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm font-medium text-[var(--foreground)] bg-[var(--surface)] border border-[var(--line)] hover:bg-[var(--surface-sunken)] transition-colors shadow-2xs"
-            >
-              <span>Explore Live Showcase</span>
-              <ChevronRight className="w-4 h-4 ml-1 opacity-70" />
-            </Link>
-          </div>
-
-          {/* Understated Value Row */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs text-[var(--muted-text)] font-normal">
-            <span>&bull; Fixed price guarantee</span>
-            <span>&bull; 7-day average turnaround</span>
-            <span>&bull; 100% code &amp; domain ownership</span>
-          </div>
-
-          {/* Floating Photorealistic Device Frame */}
-          <div id="interactive-showcase" className="mt-16 md:mt-24">
-            <AppleDeviceFrame />
-          </div>
-        </div>
-      </section>
-
-      {/* 2. STATS STRIP: Pure Minimal Typography */}
-      <section className="py-14 border-t border-b border-[var(--line)] bg-[var(--surface-sunken)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <p className="text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--foreground)] font-mono">
-                6
-              </p>
-              <p className="text-xs sm:text-sm text-[var(--muted-text)] mt-1.5 font-normal">
-                Live client projects
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--foreground)] font-mono">
-                7 Days
-              </p>
-              <p className="text-xs sm:text-sm text-[var(--muted-text)] mt-1.5 font-normal">
-                Average launch time
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#0071e3] dark:text-[#2997ff] font-mono">
-                &lt; 2.0s
-              </p>
-              <p className="text-xs sm:text-sm text-[var(--muted-text)] mt-1.5 font-normal">
-                4G mobile load speed
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--foreground)] font-mono">
-                100%
-              </p>
-              <p className="text-xs sm:text-sm text-[var(--muted-text)] mt-1.5 font-normal">
-                Code &amp; domain ownership
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. SIGNATURE APPLE BENTO GRID (4G Speed, Maps, WhatsApp, Code Handover) */}
-      <AppleBentoGrid />
-
-      {/* 4. INTERACTIVE PRODUCTION WORK SHOWCASE */}
-      <AppleWorkShowcase />
-
-      {/* 5. INTERACTIVE COST ESTIMATOR */}
-      <section className="py-24 md:py-36">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <SectionHeader
-            eyebrow="Pricing Calculator"
-            title="Transparent investment. Before we even speak."
-            subhead="Configure your scope and receive an honest ballpark estimate."
-          />
-          <CostEstimator />
-        </div>
-      </section>
-
-      {/* 6. WHO WE HELP (INDUSTRIES) */}
-      <section className="py-24 md:py-36 bg-[var(--surface-sunken)] border-t border-b border-[var(--line)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Sector Blueprint"
-            title="Tailored for Gujarat&apos;s local economy."
-            subhead="Specialized digital architecture built for doctors, restaurateurs, gym owners, and retailers."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {industriesData.map((ind) => (
-              <Link
-                key={ind.slug}
-                href={`/industries/${ind.slug}`}
-                className="group flex flex-col justify-between p-7 rounded-3xl bg-[var(--surface)] border border-[var(--line)] hover:shadow-lg transition-all duration-300"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] flex items-center justify-center mb-5">
-                    {industryIcons[ind.slug] || <Building2 className="w-5 h-5 text-[var(--foreground)]" />}
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <WhatsAppCTA
+                      size="lg"
+                      variant="accent"
+                      label="Consult Founder"
+                      message="Hi Aryan, I'd like to discuss a software, website, app, or IT solution for my company."
+                    />
+                    <Link
+                      href="#interactive-showcase"
+                      className="lg-tap group inline-flex items-center justify-center gap-1.5 px-5 min-h-[48px] rounded-full glass-pill-white text-[0.88rem] font-semibold text-[#0d1220]"
+                    >
+                      <span>Explore Live Work</span>
+                      <ArrowRight className="w-4 h-4 lg-arrow" aria-hidden="true" />
+                    </Link>
                   </div>
-                  <h3 className="text-lg font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                    {ind.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[var(--muted-text)] leading-relaxed font-normal">
-                    {ind.shortDesc}
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-[var(--line)] flex items-center justify-between text-xs font-semibold text-[#0071e3] dark:text-[#2997ff]">
-                  <span>Explore Blueprint</span>
-                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* 7. 4-STAGE METHODOLOGY */}
-      <section className="py-24 md:py-36">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Methodology"
-            title="From concept to live domain in 7 days."
-            subhead="A disciplined four-stage roadmap with continuous WhatsApp visibility."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-8 rounded-3xl bg-[var(--surface)] border border-[var(--line)] flex flex-col justify-between">
-              <div>
-                <span className="text-xs text-[var(--muted-text)] uppercase tracking-wider block mb-2 font-medium">Stage 01</span>
-                <h3 className="text-xl font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                  Discovery
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--muted-text)] leading-relaxed font-normal">
-                  A 15-minute chat on WhatsApp to understand your customer base and target locality.
-                </p>
-              </div>
-              <span className="text-xs text-[#0071e3] dark:text-[#2997ff] font-semibold block mt-6 pt-4 border-t border-[var(--line)]">
-                Day 1
-              </span>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-[var(--surface)] border border-[var(--line)] flex flex-col justify-between">
-              <div>
-                <span className="text-xs text-[var(--muted-text)] uppercase tracking-wider block mb-2 font-medium">Stage 02</span>
-                <h3 className="text-xl font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                  Blueprint
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--muted-text)] leading-relaxed font-normal">
-                  A fixed-price scope document outlining exact deliverables. Advance due upon approval.
-                </p>
-              </div>
-              <span className="text-xs text-[#0071e3] dark:text-[#2997ff] font-semibold block mt-6 pt-4 border-t border-[var(--line)]">
-                Day 2
-              </span>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-[var(--surface)] border border-[var(--line)] flex flex-col justify-between">
-              <div>
-                <span className="text-xs text-[var(--muted-text)] uppercase tracking-wider block mb-2 font-medium">Stage 03</span>
-                <h3 className="text-xl font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                  Build &amp; Test
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--muted-text)] leading-relaxed font-normal">
-                  Handcrafted Next.js code tested for 4G mobile speeds. Private preview link on your phone.
-                </p>
-              </div>
-              <span className="text-xs text-[#0071e3] dark:text-[#2997ff] font-semibold block mt-6 pt-4 border-t border-[var(--line)]">
-                Day 3&ndash;6
-              </span>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-[var(--surface)] border border-[var(--line)] flex flex-col justify-between">
-              <div>
-                <span className="text-xs text-[var(--muted-text)] uppercase tracking-wider block mb-2 font-medium">Stage 04</span>
-                <h3 className="text-xl font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                  Live Launch
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--muted-text)] leading-relaxed font-normal">
-                  Domain connected, Google search index submitted, and 100% source code transferred.
-                </p>
-              </div>
-              <span className="text-xs text-[#0071e3] dark:text-[#2997ff] font-semibold block mt-6 pt-4 border-t border-[var(--line)]">
-                Day 7 Live
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. TRANSPARENT PRICING PACKAGES */}
-      <section className="py-24 md:py-36 bg-[var(--surface-sunken)] border-t border-b border-[var(--line)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Pricing"
-            title="Predictable investment. Zero ongoing retainers."
-            subhead="Compare fixed-price packages designed for growing local businesses."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {pricingPackages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`p-8 sm:p-10 rounded-3xl bg-[var(--surface)] border flex flex-col justify-between ${
-                  pkg.highlight
-                    ? "border-2 border-[#0071e3] dark:border-[#2997ff] shadow-xl"
-                    : "border-[var(--line)] shadow-sm"
-                }`}
-              >
-                <div>
-                  <h3 className="text-2xl font-semibold text-[var(--foreground)] tracking-tight">
-                    {pkg.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[var(--muted-text)] mt-1.5 mb-8 font-normal">
-                    {pkg.tagline}
-                  </p>
-
-                  <span className="text-xs text-[var(--muted-text)] block font-medium uppercase tracking-wider">Starts at</span>
-                  <p className="text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--foreground)] mt-1 mb-8">
-                    {pkg.startingPrice}
-                  </p>
-
-                  <div className="pt-6 border-t border-[var(--line)] space-y-3 text-sm text-[var(--foreground)]">
-                    {pkg.features.slice(0, 4).map((f, i) => (
-                      <div key={i} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#0071e3] dark:text-[#2997ff] shrink-0 mt-0.5" />
-                        <span className="font-normal">{f}</span>
-                      </div>
-                    ))}
+                  <div className="glass-well px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.75rem] font-semibold text-[#374157]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#0071e3]" aria-hidden="true" />
+                      Fixed scope SLA
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[#5e5ce6]" aria-hidden="true" />
+                      7-day agile delivery
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Zap className="w-3.5 h-3.5 text-[#0fa37c]" aria-hidden="true" />
+                      100% IP &amp; code ownership
+                    </span>
                   </div>
                 </div>
-
-                <div className="mt-10 pt-6 border-t border-[var(--line)]">
-                  <Link
-                    href={`/pricing#${pkg.id}`}
-                    className="block text-center py-3 px-6 rounded-full bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 text-xs font-semibold transition-opacity"
-                  >
-                    View Details &rarr;
-                  </Link>
-                </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* 9. TESTIMONIALS */}
-      <section className="py-24 md:py-36">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Feedback"
-            title="Trusted by Gujarat business owners."
-            subhead="Authentic feedback from verified client projects."
-          />
+              {/* Right Interactive Live Preview Capsule */}
+              <div className="glass-card p-4 sm:p-5 flex flex-col justify-center">
+                <AppleDeviceFrame />
+              </div>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonialsData.slice(0, 3).map((item) => (
-              <TestimonialCard key={item.id} testimonial={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. FAQ SECTION */}
-      <section className="py-24 md:py-36 bg-[var(--surface-sunken)] border-t border-b border-[var(--line)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Questions"
-            title="Common inquiries. Answered clearly."
-            subhead="Honest details on code ownership, domain transfers, and timelines."
-          />
-
-          <Accordion
-            items={homeFaqs.map((f) => ({ id: f.id, question: f.question, answer: f.answer }))}
-          />
-
-          <div className="mt-10 text-center">
-            <Link
-              href="/faq"
-              className="text-xs sm:text-sm font-semibold text-[#0071e3] dark:text-[#2997ff] hover:underline"
-            >
-              View complete FAQ page &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 11. FINAL LEAD CAPTURE SECTION */}
-      <section id="quote-section" className="py-24 md:py-36">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-5 space-y-6">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff] block mb-2">
-                  Direct Founder Contact
+            {/* Nested Metrics Strip Tray */}
+            <div className="mt-3.5 bento-grid-4">
+              <div className="glass-card lg-hover-subtle px-5 py-4 flex items-center justify-between gap-3">
+                <span className="text-[0.78rem] font-semibold text-[#374157]">Live builds</span>
+                <span className="text-[1.45rem] font-extrabold tracking-[-0.04em] text-[#0d1220] tabular-nums">
+                  6+
                 </span>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[var(--foreground)] tracking-tight leading-[1.1]">
-                  Ready to build something fast and lasting?
-                </h2>
-                <p className="mt-4 text-base text-[var(--muted-text)] leading-relaxed font-normal">
-                  Skip the agency middleman and speak directly with Aryan. We respond with a fixed-scope blueprint within 24 hours.
-                </p>
               </div>
+              <div className="glass-card lg-hover-subtle px-5 py-4 flex items-center justify-between gap-3">
+                <span className="text-[0.78rem] font-semibold text-[#374157]">Launch time</span>
+                <span className="text-[1.45rem] font-extrabold tracking-[-0.04em] text-[#5e5ce6] tabular-nums">
+                  7 Days
+                </span>
+              </div>
+              <div className="glass-card lg-hover-subtle px-5 py-4 flex items-center justify-between gap-3">
+                <span className="text-[0.78rem] font-semibold text-[#374157]">4G mobile load</span>
+                <span className="text-[1.45rem] font-extrabold tracking-[-0.04em] text-[#0071e3] tabular-nums">
+                  &lt; 2.0s
+                </span>
+              </div>
+              <div className="glass-card lg-hover-subtle px-5 py-4 flex items-center justify-between gap-3">
+                <span className="text-[0.78rem] font-semibold text-[#374157]">IP ownership</span>
+                <span className="text-[1.45rem] font-extrabold tracking-[-0.04em] text-[#0fa37c] tabular-nums">
+                  100%
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <div className="pt-6 border-t border-[var(--line)] space-y-4 text-sm text-[var(--muted-text)]">
-                <div>
-                  <span className="font-semibold text-[var(--foreground)] block mb-1">
-                    WhatsApp (Fastest Response)
-                  </span>
-                  <p className="text-xs">Send project notes, photos, or questions directly to founder Aryan.</p>
-                  <div className="mt-3">
-                    <WhatsAppCTA size="sm" label="Chat with Aryan on WhatsApp" />
+      {/* 01 · ASYMMETRIC BENTO GRID: CORE ARCHITECTURE */}
+      <ScrollReveal>
+        <AppleBentoGrid />
+      </ScrollReveal>
+
+      {/* 02 · STUDIO SHOWCASE REEL (GENERATED STUDIO VISUALS + INTERACTIVE CHAPTERS) */}
+      <StudioShowcaseReel />
+
+      {/* 03 · ENTERPRISE & SME IT SERVICE PRACTICES */}
+      <EnterprisePractices />
+
+      {/* 04 · INTERACTIVE 4-STEP DELIVERY PIPELINES */}
+      <DeliveryPipelines />
+
+      {/* 05 · EXPANDABLE TILE SHOWCASE: PRODUCTION WORK */}
+      <div id="interactive-showcase">
+        <ScrollReveal>
+          <AppleWorkShowcase />
+        </ScrollReveal>
+      </div>
+
+      {/* 06 · DUAL-LINE TRANSIT TECH MARQUEE */}
+      <TechMarquee />
+
+      {/* 07 · INTERACTIVE COST ESTIMATOR */}
+      <section className="py-10 sm:py-14">
+        <div className="lg-container">
+          <ScrollReveal>
+            <SectionHeader
+              eyebrow="07 · Pricing Calculator"
+              title="Transparent investment. Before we even speak."
+              subhead="Configure your IT scope and receive an honest ballpark range instantly."
+            />
+          </ScrollReveal>
+          <ScrollReveal delay={80}>
+            <CostEstimator />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 08 · SECTOR BLUEPRINTS (INDUSTRIES) */}
+      <section className="py-10 sm:py-14">
+        <div className="lg-container">
+          <ScrollReveal>
+            <SectionHeader
+              eyebrow="08 · Sector Blueprint"
+              accentColor="#5e5ce6"
+              title="Tailored for real industry workflows."
+              subhead="Specialized digital architecture built for clinics, restaurants, gyms, retailers, real estate, and B2B manufacturers."
+              rightSlot={
+                <Link
+                  href="/industries"
+                  className="lg-tap group inline-flex items-center gap-1.5 glass-pill-white px-4 min-h-[40px] text-[0.8rem] font-semibold text-[#0d1220]"
+                >
+                  <span>All industries</span>
+                  <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
+                </Link>
+              }
+            />
+          </ScrollReveal>
+
+          <ScrollReveal delay={80}>
+            <div className="glass-tray">
+              <div className="bento-grid-4">
+                {industriesData.map((ind) => {
+                  const meta = industryMeta[ind.slug] || {
+                    icon: <Building2 className="w-4 h-4" />,
+                    color: "#0071e3",
+                    soft: "rgba(0, 113, 227, 0.11)",
+                  };
+                  return (
+                    <Link
+                      key={ind.slug}
+                      href={`/industries/${ind.slug}`}
+                      className="lg-tap lg-hover-lift group glass-card-strong p-5 flex flex-col justify-between gap-4"
+                    >
+                      <div>
+                        <div
+                          className="w-10 h-10 rounded-[14px] flex items-center justify-center mb-3.5 border border-white/80"
+                          style={{ backgroundColor: meta.soft, color: meta.color }}
+                        >
+                          {meta.icon}
+                        </div>
+                        <h3 className="text-[1.06rem] font-extrabold text-[#0d1220] tracking-[-0.025em] mb-1.5">
+                          {ind.title}
+                        </h3>
+                        <p className="text-[0.8rem] text-[#374157] leading-[1.52]">
+                          {ind.shortDesc}
+                        </p>
+                      </div>
+                      <div
+                        className="pt-3 border-t border-[#0d1220]/8 flex items-center justify-between text-[0.75rem] font-bold"
+                        style={{ color: meta.color }}
+                      >
+                        <span>Blueprint</span>
+                        <ChevronRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 09 · 4-STAGE METHODOLOGY */}
+      <section className="py-10 sm:py-14">
+        <div className="lg-container">
+          <ScrollReveal>
+            <SectionHeader
+              eyebrow="09 · Methodology"
+              accentColor="#0fa37c"
+              title="From concept to production in 7 days."
+              subhead="A disciplined four-stage engineering roadmap with continuous milestone visibility."
+            />
+          </ScrollReveal>
+
+          <ScrollReveal delay={80}>
+            <div className="glass-tray">
+              <div className="bento-grid-4">
+                {processSteps.map((step) => (
+                  <div
+                    key={step.stage}
+                    className="glass-card-strong lg-hover-lift p-5 sm:p-6 flex flex-col justify-between gap-5"
+                  >
+                    <div>
+                      <span
+                        className="text-[0.72rem] font-extrabold uppercase tracking-[0.06em] block mb-2 tabular-nums"
+                        style={{ color: step.color }}
+                      >
+                        Stage {step.stage}
+                      </span>
+                      <h3 className="text-[1.22rem] font-extrabold text-[#0d1220] tracking-[-0.03em] mb-2">
+                        {step.title}
+                      </h3>
+                      <p className="prose-justify text-[0.82rem] text-[#374157] leading-[1.56]">
+                        {step.desc}
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-[#0d1220]/8 flex items-center justify-between">
+                      <span
+                        className="text-[0.74rem] font-extrabold tabular-nums"
+                        style={{ color: step.color }}
+                      >
+                        {step.day}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 10 · TRANSPARENT PRICING PACKAGES */}
+      <section className="py-10 sm:py-14">
+        <div className="lg-container">
+          <ScrollReveal>
+            <SectionHeader
+              eyebrow="10 · Engagement Tiers"
+              title="Predictable investment. Zero retainers."
+              subhead="Compare fixed-price engagement tiers built for startups, SMEs, and growing brands."
+              rightSlot={
+                <Link
+                  href="/pricing"
+                  className="lg-tap group inline-flex items-center gap-1.5 glass-pill-white px-4 min-h-[40px] text-[0.8rem] font-semibold text-[#0d1220]"
+                >
+                  <span>Compare all tiers</span>
+                  <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
+                </Link>
+              }
+            />
+          </ScrollReveal>
+
+          <ScrollReveal delay={80}>
+            <div className="glass-tray">
+              <div className="bento-grid-3">
+                {pricingPackages.map((pkg) => (
+                  <div
+                    key={pkg.id}
+                    className={`p-6 sm:p-7 flex flex-col justify-between gap-6 lg-hover-lift ${
+                      pkg.highlight
+                        ? "glass-card-opaque border-[#0071e3]/45"
+                        : "glass-card-strong"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2 mb-3">
+                        <h3 className="text-[1.28rem] font-extrabold text-[#0d1220] tracking-[-0.03em]">
+                          {pkg.name}
+                        </h3>
+                        {pkg.highlight && (
+                          <span className="shrink-0 text-[0.68rem] font-bold px-2.5 py-1 rounded-full glass-pill-accent text-white">
+                            Popular
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[0.8rem] text-[#606d85] leading-[1.48] mb-5">
+                        {pkg.tagline}
+                      </p>
+
+                      <div className="glass-well p-4 mb-5">
+                        <span className="lg-kicker text-[#606d85]">Starts at</span>
+                        <p className="text-[2rem] font-extrabold tracking-[-0.04em] text-[#0d1220] mt-0.5 tabular-nums leading-[1.08]">
+                          {pkg.startingPrice}
+                        </p>
+                      </div>
+
+                      <ul className="space-y-2.5 text-[0.82rem] text-[#0d1220]">
+                        {pkg.features.slice(0, 4).map((f, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <Check className="w-4 h-4 text-[#0fa37c] shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Link
+                      href={`/pricing#${pkg.id}`}
+                      className={`lg-tap group inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full text-[0.82rem] font-semibold ${
+                        pkg.highlight
+                          ? "glass-pill-accent text-white"
+                          : "glass-pill-dark text-white"
+                      }`}
+                    >
+                      <span>View Details</span>
+                      <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 11 · TESTIMONIALS */}
+      <section className="py-10 sm:py-14">
+        <div className="lg-container">
+          <ScrollReveal>
+            <SectionHeader
+              eyebrow="11 · Feedback"
+              accentColor="#d97706"
+              title="Trusted by business owners."
+              subhead="Authentic feedback from verified client launches."
+            />
+          </ScrollReveal>
+
+          <ScrollReveal delay={80}>
+            <div className="glass-tray">
+              <div className="bento-grid-3">
+                {testimonialsData.slice(0, 3).map((item) => (
+                  <TestimonialCard key={item.id} testimonial={item} />
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 12 · FAQ */}
+      <section className="py-10 sm:py-14">
+        <div className="lg-container">
+          <ScrollReveal>
+            <SectionHeader
+              eyebrow="12 · Questions"
+              title="Common inquiries. Answered clearly."
+              subhead="Honest details on code ownership, domain transfers, and launch timelines."
+              rightSlot={
+                <Link
+                  href="/faq"
+                  className="lg-tap group inline-flex items-center gap-1.5 glass-pill-white px-4 min-h-[40px] text-[0.8rem] font-semibold text-[#0d1220]"
+                >
+                  <span>All FAQs</span>
+                  <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
+                </Link>
+              }
+            />
+          </ScrollReveal>
+
+          <ScrollReveal delay={80}>
+            <Accordion
+              items={homeFaqs.map((f) => ({ id: f.id, question: f.question, answer: f.answer }))}
+            />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 13 · FINAL LEAD CAPTURE BENTO */}
+      <section id="quote-section" className="py-10 sm:py-14">
+        <div className="lg-container">
+          <ScrollReveal>
+            <div className="glass-tray">
+              <div className="bento-grid-main items-stretch">
+                <div className="glass-card-strong p-6 sm:p-8 flex flex-col justify-between gap-6">
+                  <div>
+                    <span className="lg-kicker mb-2.5">Direct Architect Contact</span>
+                    <h2 className="text-[clamp(1.65rem,3vw,2.35rem)] font-extrabold text-[#0d1220] tracking-[-0.038em] leading-[1.08] mb-3">
+                      Ready to build something fast and lasting?
+                    </h2>
+                    <p className="prose-justify text-[0.92rem] text-[#374157] leading-[1.6] max-w-[48ch]">
+                      Skip agency middlemen and talk directly with founder Aryan. You receive a clear, fixed-scope technical blueprint and exact delivery timeline within 24 hours.
+                    </p>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="glass-subwidget p-5">
+                      <span className="font-bold text-[0.9rem] text-[#0d1220] block mb-1">
+                        WhatsApp (Fastest Response)
+                      </span>
+                      <p className="text-[0.8rem] text-[#606d85] mb-3.5 leading-[1.5]">
+                        Share project notes, requirements, or technical questions directly with Aryan.
+                      </p>
+                      <WhatsAppCTA size="md" variant="primary" label="Chat with Aryan on WhatsApp" />
+                    </div>
+
+                    <div className="glass-well px-5 py-3.5">
+                      <span className="font-bold text-[0.84rem] text-[#0d1220] block">
+                        Fixed Quote Guarantee
+                      </span>
+                      <p className="text-[0.78rem] text-[#606d85]">
+                        The agreed blueprint is the exact price you pay. Never surprise fees.
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[var(--line)]">
-                  <span className="font-semibold text-[var(--foreground)] block mb-0.5">
-                    Fixed Quote Guarantee
-                  </span>
-                  <p className="text-xs">The agreed blueprint is the exact price you pay. Never surprise fees.</p>
-                </div>
+                <QuoteForm />
               </div>
             </div>
-
-            <div className="lg:col-span-7">
-              <QuoteForm />
-            </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

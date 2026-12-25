@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useRef } from "react";
 import { useRouter } from "next/navigation";
 
 interface LogoProps {
@@ -9,7 +9,7 @@ interface LogoProps {
 }
 
 export function Logo({ className = "", iconOnly = false }: LogoProps) {
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const router = useRouter();
   const hasTriggeredHQ = useRef(false);
 
@@ -18,7 +18,7 @@ export function Logo({ className = "", iconOnly = false }: LogoProps) {
     timeoutRef.current = setTimeout(() => {
       hasTriggeredHQ.current = true;
       router.push("/hq");
-    }, 3000); // 3 seconds hold
+    }, 3000);
   };
 
   const handleEnd = () => {
@@ -30,18 +30,19 @@ export function Logo({ className = "", iconOnly = false }: LogoProps) {
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    
+
     if (hasTriggeredHQ.current) {
       hasTriggeredHQ.current = false;
       return;
     }
-    
+
     router.push("/");
   };
 
   return (
-    <div 
-      className={`flex items-center gap-3 select-none cursor-pointer ${className}`}
+    <button
+      type="button"
+      className={`lg-tap inline-flex items-center gap-2 select-none cursor-pointer bg-transparent border-0 p-0 ${className}`}
       onMouseDown={handleStart}
       onMouseUp={handleEnd}
       onMouseLeave={handleEnd}
@@ -50,20 +51,18 @@ export function Logo({ className = "", iconOnly = false }: LogoProps) {
       onTouchCancel={handleEnd}
       onContextMenu={(e) => e.preventDefault()}
       onClick={handleClick}
+      aria-label="ForbTech Home"
       style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" }}
     >
-      
-      {/* Minimalist Apple-style Monogram / Mark */}
-      <div className="w-7 h-7 rounded-lg bg-[var(--foreground)] flex items-center justify-center text-[var(--background)] font-semibold text-xs tracking-tight shadow-xs transition-transform active:scale-95">
+      <span className="w-7 h-7 rounded-full glass-pill-dark flex items-center justify-center text-white font-extrabold text-xs tracking-tight shrink-0">
         F
-      </div>
+      </span>
 
-      {/* Brand Typography */}
       {!iconOnly && (
-        <span className="flex items-center text-base sm:text-lg font-semibold tracking-tight text-[var(--foreground)]">
+        <span className="font-extrabold text-[0.95rem] tracking-[-0.03em] text-[#0d1220] whitespace-nowrap pr-2">
           ForbTech
         </span>
       )}
-    </div>
+    </button>
   );
 }

@@ -35,16 +35,16 @@ export function FormField({
   const helperId = `helper-${name}-${generatedId}`;
 
   const baseInputClasses =
-    "w-full rounded-xl border bg-[var(--surface-sunken)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-text)] transition-all duration-200 focus:bg-[var(--surface)] focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 disabled:opacity-50 min-h-[44px]";
+    "w-full rounded-[16px] border bg-white/75 px-4 py-2.5 text-[0.9rem] text-[#0d1220] placeholder:text-[#606d85] transition-colors focus:bg-white focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 disabled:opacity-50 min-h-[44px]";
 
   const borderClass = error
-    ? "border-[#ff3b30] focus:border-[#ff3b30] focus:ring-[#ff3b30]/20"
-    : "border-[var(--line)]";
+    ? "border-[#e11d48] focus:border-[#e11d48] focus:ring-[#e11d48]/20"
+    : "border-[#0d1220]/10";
 
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={fieldId} className="text-xs font-medium text-[var(--foreground)]">
-        {label} {required && <span className="text-[#ff3b30]" aria-hidden="true">*</span>}
+    <div className={`flex flex-col gap-1.5 min-w-0 ${className}`}>
+      <label htmlFor={fieldId} className="text-[0.76rem] font-bold text-[#0d1220]">
+        {label} {required && <span className="text-[#e11d48]" aria-hidden="true">*</span>}
       </label>
 
       {type === "textarea" ? (
@@ -94,11 +94,11 @@ export function FormField({
       )}
 
       {error ? (
-        <p id={errorId} className="text-xs font-normal text-[#ff3b30]" role="alert">
+        <p id={errorId} className="text-[0.76rem] font-semibold text-[#e11d48]" role="alert">
           {error}
         </p>
       ) : helperText ? (
-        <p id={helperId} className="text-[11px] text-[#86868b]">
+        <p id={helperId} className="text-[0.72rem] text-[#606d85]">
           {helperText}
         </p>
       ) : null}

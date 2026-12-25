@@ -2,17 +2,30 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
-
 import blogsDataJson from "@/data/blogs.json";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ArrowLeft } from "lucide-react";
 
-const blogs = blogsDataJson as any[];
+interface NewsPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category?: string;
+  date: string;
+  active?: boolean;
+}
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const blog = blogs.find((b: any) => b.slug === params.slug && b.active !== false);
+const blogs = blogsDataJson as NewsPost[];
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = blogs.find((b) => b.slug === slug && b.active !== false);
   if (!blog) return { title: "Not Found" };
 
   return {
@@ -21,57 +34,62 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const blog = blogs.find((b: any) => b.slug === params.slug && b.active !== false);
+export default async function NewsPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const blog = blogs.find((b) => b.slug === slug && b.active !== false);
 
   if (!blog) {
     notFound();
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground relative flex flex-col">
-      <Navbar />
+    <div className="py-8 sm:py-12 relative">
+      <div className="lg-container max-w-4xl">
+        <Breadcrumb
+          items={[{ label: "Intelligence HQ", href: "/news" }, { label: blog.title }]}
+          className="mb-6"
+        />
 
-      {/* Global Background Elements */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-grid-pattern opacity-40" />
-        <div className="absolute top-0 right-0 w-[40vw] h-[40vw] bg-primary/5 rounded-full blur-[120px]" />
-      </div>
+        <div className="glass-tray">
+          <article className="glass-card-strong p-6 sm:p-10">
+            <div className="mb-8 pb-6 border-b border-[#0d1220]/10">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="text-[0.7rem] font-bold px-2.5 py-1 rounded-full bg-[#0071e3]/11 text-[#0058b3]">
+                  {blog.category || "Technology"}
+                </span>
+                <span className="text-[0.74rem] font-semibold text-[#606d85] tabular-nums">
+                  {new Date(blog.date).toLocaleDateString()}
+                </span>
+              </div>
 
-      <div className="flex-1 relative z-10 pt-32 pb-20 px-6 md:px-12 max-w-4xl mx-auto w-full">
-        
-        <Link href="/news" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors mb-12">
-          <ArrowLeft className="w-4 h-4" /> Back to News
-        </Link>
+              <h1 className="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-[#0d1220] tracking-[-0.038em] leading-[1.08] mb-3">
+                {blog.title}
+              </h1>
+              <p className="prose-justify text-[0.95rem] text-[#374157] leading-[1.6]">
+                {blog.excerpt}
+              </p>
+            </div>
 
-        {/* Article Header */}
-        <div className="mb-12 border-b border-foreground/10 pb-12">
-          <div className="flex items-center gap-4 mb-6">
-            <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 bg-primary/10 text-primary rounded-full">
-              {blog.category || "Technology"}
-            </span>
-            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-              {new Date(blog.date).toLocaleDateString()}
-            </span>
-          </div>
-          
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
-            {blog.title}
-          </h1>
-          
-          <p className="text-lg md:text-xl text-muted-foreground font-medium">
-            {blog.excerpt}
-          </p>
+            <div className="space-y-4 text-[0.94rem] text-[#374157] leading-[1.68]">
+              <ReactMarkdown>{blog.content}</ReactMarkdown>
+            </div>
+
+            <div className="mt-8 pt-5 border-t border-[#0d1220]/10">
+              <Link
+                href="/news"
+                className="lg-tap inline-flex items-center gap-1.5 glass-pill-white px-4 min-h-[40px] text-[0.8rem] font-semibold text-[#0d1220]"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back to Briefings</span>
+              </Link>
+            </div>
+          </article>
         </div>
-
-        {/* Markdown Content */}
-        <article className="prose prose-invert prose-lg max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-primary hover:prose-a:text-primary/80 prose-img:rounded-2xl">
-          <ReactMarkdown>{blog.content}</ReactMarkdown>
-        </article>
-
       </div>
-
-      <Footer />
-    </main>
+    </div>
   );
 }

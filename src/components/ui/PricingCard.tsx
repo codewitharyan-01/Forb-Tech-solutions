@@ -13,75 +13,64 @@ export function PricingCard({ pkg }: PricingCardProps) {
 
   return (
     <div
-      className={`relative flex flex-col justify-between rounded-3xl p-8 md:p-10 transition-all duration-300 ${
+      className={`relative flex flex-col justify-between p-6 sm:p-7 h-full ${
         isHighlight
-          ? "bg-[var(--surface)] border-2 border-[#0071e3] shadow-[0_12px_40px_rgba(0,113,227,0.12)]"
-          : "bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
+          ? "glass-card-opaque border-[#0071e3]/40"
+          : "glass-card-strong"
       }`}
     >
-      {isHighlight && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <span className="text-[11px] font-semibold tracking-tight px-3 py-1 rounded-full bg-[#0071e3] text-white shadow-xs">
-            Most Popular
-          </span>
+      <div className="min-w-0">
+        <div className="flex items-start justify-between gap-2 mb-4">
+          <div className="min-w-0">
+            <h3 className="text-[1.28rem] font-extrabold text-[#0d1220] tracking-[-0.03em]">
+              {pkg.name}
+            </h3>
+            <p className="text-[0.78rem] text-[#606d85] mt-1 leading-[1.45]">
+              {pkg.tagline}
+            </p>
+          </div>
+          {isHighlight && (
+            <span className="shrink-0 text-[0.68rem] font-bold px-2.5 py-1 rounded-full glass-pill-accent text-white whitespace-nowrap">
+              Popular
+            </span>
+          )}
         </div>
-      )}
 
-      <div>
-        {/* Header */}
-        <div className="mb-6">
-          <h3 className="text-2xl font-semibold text-[var(--foreground)] tracking-tight">
-            {pkg.name}
-          </h3>
-          <p className="text-xs text-[var(--muted-text)] mt-1 font-normal leading-relaxed">
-            {pkg.tagline}
+        <div className="glass-well p-4 mb-5">
+          <span className="lg-kicker text-[#606d85] block">Starts at</span>
+          <div className="text-[2rem] sm:text-[2.3rem] font-extrabold tracking-[-0.04em] text-[#0d1220] leading-[1.08] mt-1 tabular-nums">
+            {pkg.startingPrice}
+          </div>
+          <p className="text-[0.74rem] font-semibold text-[#374157] mt-1.5 tabular-nums">
+            Delivery: <span className="text-[#0071e3]">{pkg.deliveryTime}</span>
           </p>
         </div>
 
-        {/* Price & Turnaround */}
-        <div className="mb-2">
-          <span className="text-xs text-[var(--muted-text)] font-normal block">Starts at</span>
-          <div className="text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--foreground)] mt-1">
-            {pkg.startingPrice}
-          </div>
-        </div>
+        <p className="prose-justify text-[0.78rem] text-[#374157] mb-5 leading-[1.52]">
+          <span className="font-bold text-[#0d1220]">Best for:</span> {pkg.recommendedFor}
+        </p>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-sunken)] text-xs font-normal text-[var(--muted-text)] mb-8 border border-[var(--line)]">
-          <span>Delivery:</span>
-          <span className="text-[var(--foreground)] font-medium">{pkg.deliveryTime}</span>
-        </div>
-
-        {/* Fit */}
-        <div className="p-4 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)] mb-8 text-xs text-[var(--muted-text)]">
-          <span className="font-semibold text-[var(--foreground)] block mb-0.5">Recommended for:</span>
-          {pkg.recommendedFor}
-        </div>
-
-        {/* Included Features */}
-        <div className="mb-8">
-          <span className="text-xs font-semibold text-[var(--foreground)] block mb-3.5">
-            Key Inclusions:
-          </span>
-          <ul className="space-y-3 text-xs text-[var(--foreground)]">
+        <div className="mb-5">
+          <span className="lg-kicker text-[#0fa37c] block mb-2.5">Included</span>
+          <ul className="space-y-2 text-[0.8rem] text-[#0d1220]">
             {pkg.features.map((feat, idx) => (
-              <li key={idx} className="flex items-start gap-2.5">
-                <Check className="w-3.5 h-3.5 text-[#34c759] shrink-0 mt-0.5" />
-                <span className="font-normal">{feat}</span>
+              <li key={idx} className="flex items-start gap-2">
+                <Check className="w-3.5 h-3.5 text-[#0fa37c] shrink-0 mt-0.5" />
+                <span>{feat}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Exclusions */}
         {pkg.whatIsNotIncluded.length > 0 && (
-          <div className="mb-8 pt-6 border-t border-[var(--line)]">
-            <span className="text-xs font-medium text-[var(--muted-text)] block mb-3">
-              Not included in this tier:
+          <div className="mb-5 pt-4 border-t border-[#0d1220]/8">
+            <span className="text-[0.7rem] font-bold uppercase tracking-[0.05em] text-[#606d85] block mb-2">
+              Not included
             </span>
-            <ul className="space-y-2 text-xs text-[var(--muted-text)]">
+            <ul className="space-y-1.5 text-[0.76rem] text-[#606d85]">
               {pkg.whatIsNotIncluded.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <X className="w-3 h-3 text-[var(--muted-text)] shrink-0 mt-0.5" />
+                  <X className="w-3 h-3 shrink-0 mt-0.5 opacity-70" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -90,19 +79,19 @@ export function PricingCard({ pkg }: PricingCardProps) {
         )}
       </div>
 
-      {/* Conversion Actions */}
-      <div className="pt-6 border-t border-[var(--line)] flex flex-col gap-2.5">
+      <div className="pt-4 border-t border-[#0d1220]/8 flex flex-col gap-2">
         <WhatsAppCTA
           message={`Hi Aryan, I'm interested in the ${pkg.name} (${pkg.startingPrice}) for my business.`}
-          label={`Get ${pkg.name}`}
+          label={`Choose ${pkg.name}`}
+          variant={isHighlight ? "accent" : "primary"}
           size="md"
-          className={isHighlight ? "bg-[#0071e3] hover:bg-[#0077ed]" : ""}
+          className="w-full"
         />
         <Button
           href={`/contact?package=${pkg.id}`}
           variant="secondary"
           size="sm"
-          className="w-full text-xs"
+          className="w-full"
         >
           Request Written Quote
         </Button>

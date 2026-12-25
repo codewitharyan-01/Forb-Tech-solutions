@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { ExternalLink, ShieldCheck, Zap, Star, Phone, MessageSquare, ArrowUpRight } from "lucide-react";
+import { ShieldCheck, Zap, Star, MessageSquare, ArrowUpRight, Globe } from "lucide-react";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
 
 interface ShowcaseProject {
   id: string;
   name: string;
+  shortLabel: string;
   category: string;
   city: string;
   url: string;
@@ -16,216 +18,215 @@ interface ShowcaseProject {
   reviews: string;
   speed: string;
   metric: string;
-  badge: string;
   ctaText: string;
   accentColor: string;
+  accentSoft: string;
 }
 
 const projects: ShowcaseProject[] = [
   {
     id: "anaya",
     name: "Anaya Dental Care",
+    shortLabel: "Dental",
     category: "Healthcare & Clinic",
     city: "Nikol, Ahmedabad",
     url: "https://anaya-dental-care.vercel.app/",
     displayUrl: "anayadentalcare.in",
     headline: "Painless Dental Treatments for Families.",
-    tagline: "Transparent treatment fees, doctor credentials & instant 1-tap WhatsApp consultation booking.",
+    tagline:
+      "Transparent treatment fees, doctor credentials, and instant 1-tap WhatsApp consultation booking.",
     rating: "4.9",
     reviews: "148+ reviews",
-    speed: "0.8s on 4G",
-    metric: "Sub-1s 4G Speed",
-    badge: "Healthcare",
-    ctaText: "Book WhatsApp Consultation",
+    speed: "0.8s 4G",
+    metric: "Sub-1s Load",
+    ctaText: "Book Consultation",
     accentColor: "#0071e3",
+    accentSoft: "rgba(0, 113, 227, 0.11)",
   },
   {
     id: "fitness",
     name: "Life Fitness Gym",
+    shortLabel: "Gym",
     category: "Fitness & Wellness",
     city: "Nikol, Ahmedabad",
     url: "https://hardcore-nikol.vercel.app/",
     displayUrl: "lifefitnessnikol.com",
     headline: "Transform Your Physique. Certified Trainers.",
-    tagline: "Live membership pricing calculator, batch timing schedules, and zero-commission trial passes.",
+    tagline:
+      "Membership pricing calculator, batch timing schedules, and zero-commission free trial passes.",
     rating: "4.9",
     reviews: "210+ reviews",
-    speed: "0.9s on 4G",
+    speed: "0.9s 4G",
     metric: "+280% Walk-ins",
-    badge: "Fitness",
-    ctaText: "Claim Free 1-Day Trial",
-    accentColor: "#34c759",
+    ctaText: "Claim 1-Day Trial",
+    accentColor: "#0fa37c",
+    accentSoft: "rgba(15, 163, 124, 0.11)",
   },
   {
     id: "sweets",
-    name: "Bhavnagari Sweets",
+    name: "Bhavnagari Bateta",
+    shortLabel: "Food",
     category: "Food & Confectionery",
-    city: "Vadodara, Gujarat",
-    url: "https://forb-tech-solutions.vercel.app/",
-    displayUrl: "bhavnagarisweets.com",
-    headline: "Pure Ghee Sweets & Farsan Delivered Fresh.",
-    tagline: "Bypassed 30% Swiggy/Zomato commissions with a direct WhatsApp instant ordering digital menu.",
+    city: "Gujarat",
+    url: "https://buntykakabhavnagari.github.io/Banti-Kaka-Bhavnagari-Bateta-Bhungla/",
+    displayUrl: "bantikaka.in",
+    headline: "Authentic Street Food Ordered Direct.",
+    tagline:
+      "Bypassed 30% aggregator commissions with a direct WhatsApp instant ordering digital menu.",
     rating: "4.8",
     reviews: "320+ reviews",
-    speed: "0.7s on 4G",
-    metric: "0% Commission Direct Orders",
-    badge: "Direct Commerce",
-    ctaText: "Order via WhatsApp Menu",
-    accentColor: "#ff9500",
+    speed: "0.7s 4G",
+    metric: "0% Commission",
+    ctaText: "Order via WhatsApp",
+    accentColor: "#d97706",
+    accentSoft: "rgba(217, 119, 6, 0.12)",
   },
   {
-    id: "spice",
-    name: "Spice Villa Restaurant",
-    category: "Hospitality & Dining",
-    city: "Surat, Gujarat",
-    url: "https://forb-tech-solutions.vercel.app/",
-    displayUrl: "spicevillasurat.in",
-    headline: "Authentic Gujarati & North Indian Dining.",
-    tagline: "Fast interactive digital menu, table reservations & weekend party hall inquiry funnels.",
+    id: "empire",
+    name: "Empire 799",
+    shortLabel: "Store",
+    category: "E-Commerce Retail",
+    city: "Gujarat",
+    url: "https://empire799.com/",
+    displayUrl: "empire799.com",
+    headline: "Fast Mobile Storefront Built to Convert.",
+    tagline:
+      "Instant product filtering, responsive mobile cart drawer, and optimized checkout progression.",
     rating: "4.9",
     reviews: "185+ reviews",
-    speed: "0.8s on 4G",
-    metric: "Rank #1 Google Maps Surat",
-    badge: "Dining",
-    ctaText: "Reserve Table Online",
-    accentColor: "#af52de",
+    speed: "1.1s 4G",
+    metric: "Sub-2s Catalog",
+    ctaText: "Open Storefront",
+    accentColor: "#5e5ce6",
+    accentSoft: "rgba(94, 92, 230, 0.11)",
   },
 ];
 
 export function AppleDeviceFrame() {
-  const [activeProject, setActiveProject] = useState(projects[0]);
+  const [activeId, setActiveId] = useState(projects[0].id);
+  const activeProject = projects.find((p) => p.id === activeId) || projects[0];
 
   return (
-    <div className="w-full max-w-5xl mx-auto">
-      {/* Interactive Tabs Header */}
-      <div className="flex items-center justify-center gap-2 mb-4 overflow-x-auto pb-2 scrollbar-hide px-2">
-        {projects.map((p) => {
-          const isSelected = activeProject.id === p.id;
-          return (
-            <button
-              key={p.id}
-              onClick={() => setActiveProject(p)}
-              className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer whitespace-nowrap select-none flex items-center gap-2 ${
-                isSelected
-                  ? "bg-[var(--foreground)] text-[var(--background)] shadow-md"
-                  : "bg-[var(--surface)] text-[var(--muted-text)] hover:text-[var(--foreground)] border border-[var(--line)]"
-              }`}
-            >
-              <span>{p.name}</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                isSelected 
-                  ? "bg-[var(--background)] text-[var(--foreground)]" 
-                  : "bg-[var(--surface-sunken)] text-[var(--muted-text)]"
-              }`}>
-                {p.badge}
-              </span>
-            </button>
-          );
-        })}
+    <div className="w-full min-w-0 flex flex-col gap-3">
+      {/* Top Sliding Segmented Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div className="inline-flex items-center gap-1.5 text-[0.74rem] font-bold text-[#606d85]">
+          <Globe className="w-3.5 h-3.5 text-[#0071e3]" aria-hidden="true" />
+          <span>Interactive Live Preview</span>
+        </div>
+
+        <SegmentedControl
+          ariaLabel="Select live client preview"
+          options={projects.map((p) => ({ id: p.id, label: p.shortLabel }))}
+          value={activeId}
+          onChange={setActiveId}
+        />
       </div>
 
-      {/* Photorealistic Safari Browser Frame */}
-      <div className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.55)] overflow-hidden transition-all duration-300">
-        
-        {/* Safari Window Header Bar */}
-        <div className="px-4 py-3 bg-[var(--surface-sunken)] border-b border-[var(--line)] flex items-center justify-between gap-4">
-          {/* macOS Window Controls */}
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="w-3 h-3 rounded-full bg-[#ff5f57] border border-[#e0443e]/40 inline-block" />
-            <span className="w-3 h-3 rounded-full bg-[#febc2e] border border-[#d89e24]/40 inline-block" />
-            <span className="w-3 h-3 rounded-full bg-[#28c840] border border-[#1aab29]/40 inline-block" />
+      {/* Browser Capsule inside nested liquid glass */}
+      <div className="glass-card-opaque overflow-x-clip flex flex-col">
+        {/* Browser Chrome Bar */}
+        <div className="px-3.5 sm:px-4 py-2.5 border-b border-[#0d1220]/8 bg-[#f4f8ff] rounded-t-[inherit] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#e11d48]/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#d97706]/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#0fa37c]/70" />
           </div>
 
-          {/* Safari Glass Pill Address Bar */}
-          <div className="flex-1 max-w-md mx-auto">
-            <div className="flex items-center justify-center gap-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl py-1.5 px-3 text-xs text-[var(--foreground)] shadow-2xs font-mono">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#34c759] shrink-0" />
-              <span className="text-[var(--muted-text)]">https://</span>
-              <span className="font-medium tracking-tight truncate">{activeProject.displayUrl}</span>
+          <div className="flex-1 min-w-0 max-w-[260px] mx-auto">
+            <div className="flex items-center justify-center gap-1.5 rounded-full bg-white border border-[#0d1220]/8 px-3 py-1 text-[0.72rem] text-[#0d1220] font-semibold truncate">
+              <ShieldCheck className="w-3 h-3 text-[#0fa37c] shrink-0" aria-hidden="true" />
+              <span className="truncate">{activeProject.displayUrl}</span>
             </div>
           </div>
 
-          {/* Direct Live Preview Link */}
           <a
             href={activeProject.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline"
+            className="lg-tap shrink-0 inline-flex items-center gap-1 text-[0.72rem] font-bold text-[#0071e3] hover:text-[#0058b3]"
           >
-            <span>Live Site</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Visit</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>
 
-        {/* Viewport Canvas (The simulated live website) */}
-        <div className="p-6 sm:p-10 md:p-12 bg-gradient-to-b from-[var(--surface)] via-[var(--surface)] to-[var(--surface-sunken)] relative">
-          
-          {/* Top Live Performance Telemetry HUD */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-8 mb-8 border-b border-[var(--line)]">
-            <div className="flex items-center gap-2 text-xs">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#34c759] animate-pulse" />
-              <span className="font-semibold text-[var(--foreground)]">{activeProject.city}</span>
-              <span className="text-[var(--muted-text)]">• {activeProject.category}</span>
+        {/* Viewport Canvas */}
+        <div className="p-5 sm:p-6 flex flex-col justify-between gap-5 flex-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2 text-[0.74rem] min-w-0">
+              <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: activeProject.accentColor }}
+                aria-hidden="true"
+              />
+              <span className="font-bold text-[#0d1220] truncate">{activeProject.city}</span>
+              <span className="text-[#606d85] truncate hidden sm:inline">
+                &bull; {activeProject.category}
+              </span>
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#34c759]/10 text-[#34c759] text-xs font-semibold">
-                <Zap className="w-3.5 h-3.5" />
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0fa37c]/11 text-[#0b7a5d] text-[0.7rem] font-bold tabular-nums">
+                <Zap className="w-3 h-3" aria-hidden="true" />
                 <span>{activeProject.speed}</span>
-              </div>
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0071e3]/10 text-[#0071e3] dark:text-[#2997ff] text-xs font-semibold">
-                <span>{activeProject.metric}</span>
-              </div>
+              </span>
+              <span
+                className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[0.7rem] font-bold tabular-nums"
+                style={{
+                  backgroundColor: activeProject.accentSoft,
+                  color: activeProject.accentColor,
+                }}
+              >
+                {activeProject.metric}
+              </span>
             </div>
           </div>
 
-          {/* Simulated Client Hero Content */}
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-1 text-[#ff9500] mb-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1 text-[#d97706] mb-2">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current stroke-none" />
+                <Star key={i} className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
               ))}
-              <span className="text-xs font-semibold text-[var(--foreground)] ml-1.5">
+              <span className="text-[0.74rem] font-bold text-[#0d1220] ml-1 tabular-nums">
                 {activeProject.rating} ({activeProject.reviews})
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[var(--foreground)] leading-[1.1] mb-4">
+            <h3 className="text-[1.35rem] sm:text-[1.55rem] font-extrabold tracking-[-0.034em] text-[#0d1220] leading-[1.12] mb-2">
               {activeProject.headline}
             </h3>
 
-            <p className="text-base sm:text-lg text-[var(--muted-text)] font-normal leading-relaxed mb-8">
+            <p className="prose-justify text-[0.84rem] text-[#374157] leading-[1.56] mb-5">
               {activeProject.tagline}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <a
                 href={activeProject.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white shadow-md transition-all hover:scale-[1.01] active:scale-[0.99]"
+                className="lg-tap inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-full text-[0.8rem] font-semibold text-white"
                 style={{ backgroundColor: activeProject.accentColor }}
               >
-                <MessageSquare className="w-4 h-4" />
+                <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{activeProject.ctaText}</span>
               </a>
-
               <a
                 href={activeProject.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-medium text-[var(--foreground)] bg-[var(--surface)] border border-[var(--line)] hover:bg-[var(--surface-sunken)] transition-colors"
+                className="lg-tap inline-flex items-center justify-center gap-1 px-4 min-h-[42px] rounded-full glass-pill-white text-[0.8rem] font-semibold text-[#0d1220]"
               >
-                <span>Inspect Live Domain</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                <span>Inspect Live</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Understated Verification Footer Bar */}
-          <div className="mt-12 pt-6 border-t border-[var(--line)] flex flex-wrap items-center justify-between text-xs text-[var(--muted-text)] gap-2">
-            <span>Verified 100% Client Code Ownership &bull; Staged on Next.js 16 Edge CDN</span>
-            <span className="font-mono text-[11px] text-[var(--foreground)] font-medium">Lighthouse 99/100</span>
+          <div className="pt-3 border-t border-[#0d1220]/8 flex items-center justify-between gap-2 text-[0.71rem] font-semibold text-[#606d85]">
+            <span className="truncate">100% Client Ownership &bull; Next.js Edge</span>
+            <span className="text-[#0fa37c] font-bold tabular-nums shrink-0">99/100</span>
           </div>
         </div>
       </div>

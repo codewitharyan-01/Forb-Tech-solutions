@@ -5,6 +5,8 @@ interface SectionHeaderProps {
   title: string;
   subhead?: string;
   align?: "left" | "center";
+  accentColor?: string;
+  rightSlot?: React.ReactNode;
   className?: string;
 }
 
@@ -12,24 +14,55 @@ export function SectionHeader({
   eyebrow,
   title,
   subhead,
-  align = "center",
+  align = "left",
+  accentColor,
+  rightSlot,
   className = "",
 }: SectionHeaderProps) {
+  if (rightSlot) {
+    return (
+      <div
+        className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-8 ${className}`}
+      >
+        <div className="max-w-2xl min-w-0">
+          {eyebrow && (
+            <span
+              className="lg-kicker mb-2 select-none"
+              style={accentColor ? { color: accentColor } : undefined}
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2 className="lg-section-title">{title}</h2>
+          {subhead && (
+            <p className="mt-2.5 text-[0.95rem] text-[#374157] leading-[1.58] max-w-[60ch]">
+              {subhead}
+            </p>
+          )}
+        </div>
+        <div className="shrink-0">{rightSlot}</div>
+      </div>
+    );
+  }
+
   const alignClasses =
-    align === "center" ? "text-center items-center mx-auto" : "text-left items-start";
+    align === "center"
+      ? "text-center items-center mx-auto"
+      : "text-left items-start";
 
   return (
-    <div className={`flex flex-col mb-12 md:mb-16 max-w-3xl ${alignClasses} ${className}`}>
+    <div className={`flex flex-col mb-6 md:mb-8 max-w-2xl ${alignClasses} ${className}`}>
       {eyebrow && (
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff] mb-3 select-none">
+        <span
+          className="lg-kicker mb-2 select-none"
+          style={accentColor ? { color: accentColor } : undefined}
+        >
           {eyebrow}
         </span>
       )}
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[var(--foreground)] leading-[1.1]">
-        {title}
-      </h2>
+      <h2 className="lg-section-title">{title}</h2>
       {subhead && (
-        <p className="mt-4 text-base sm:text-lg text-[var(--muted-text)] leading-relaxed prose-readable font-normal">
+        <p className="mt-2.5 text-[0.95rem] text-[#374157] leading-[1.58] max-w-[60ch]">
           {subhead}
         </p>
       )}

@@ -22,7 +22,6 @@ export function GlobalContactModal() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Lock body scroll when modal is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -50,11 +49,11 @@ export function GlobalContactModal() {
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: formData
+        body: formData,
       });
 
       const data = await response.json();
-      
+
       if (data.success) {
         setIsSubmitted(true);
         localStorage.setItem("forbtech_contact_submitted", "true");
@@ -64,7 +63,7 @@ export function GlobalContactModal() {
       } else {
         alert("Something went wrong. Please try emailing us directly.");
       }
-    } catch (error) {
+    } catch {
       alert("Network error. Please try emailing us directly.");
     } finally {
       setIsSubmitting(false);
@@ -75,125 +74,116 @@ export function GlobalContactModal() {
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-6 pointer-events-auto">
-          {/* Apple Frosted Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             onClick={handleClose}
-            className="absolute inset-0 bg-black/40 backdrop-blur-md"
+            className="absolute inset-0 bg-[#0d1220]/35 backdrop-blur-md"
           />
 
-          {/* Apple Sheet Dialog */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 15 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 15 }}
-            transition={{ type: "spring", stiffness: 350, damping: 30 }}
-            className="relative w-full max-w-lg bg-[var(--surface)] border border-[var(--line)] rounded-3xl shadow-2xl flex flex-col overflow-hidden"
+            exit={{ opacity: 0, scale: 0.96, y: 16 }}
+            transition={{ type: "spring", stiffness: 360, damping: 30 }}
+            className="relative w-full max-w-lg glass-sheet-surface rounded-[30px] overflow-hidden"
           >
-            <div className="p-8 md:p-10 flex flex-col relative z-10">
-              
-              {/* Close Button */}
-              <button 
+            <div className="p-7 md:p-9 flex flex-col relative z-10">
+              <button
                 onClick={handleClose}
                 aria-label="Close modal"
-                className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[var(--surface-sunken)] hover:bg-[var(--line)] flex items-center justify-center text-[var(--muted-text)] hover:text-[var(--foreground)] transition-colors"
+                className="lg-tap absolute top-4 right-4 w-9 h-9 rounded-full glass-pill-white flex items-center justify-center text-[#374157] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
               {isSubmitted ? (
-                <motion.div 
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex flex-col items-center justify-center text-center py-10"
-                >
-                  <div className="w-14 h-14 bg-[var(--surface-sunken)] border border-[var(--line)] rounded-full flex items-center justify-center mb-5 text-[#0071e3] dark:text-[#2997ff]">
-                    <Sparkles className="w-6 h-6" />
+                <div className="flex flex-col items-center justify-center text-center py-8">
+                  <div className="w-12 h-12 rounded-full bg-[#0071e3]/11 text-[#0071e3] flex items-center justify-center mb-4">
+                    <Sparkles className="w-5 h-5" />
                   </div>
-                  <h4 className="text-2xl font-semibold tracking-[-0.02em] mb-2 text-[var(--foreground)]">Message Received</h4>
-                  <p className="text-[var(--muted-text)] text-sm max-w-[280px] font-normal leading-relaxed">
+                  <h4 className="text-2xl font-extrabold tracking-[-0.03em] mb-2 text-[#0d1220]">
+                    Message Received
+                  </h4>
+                  <p className="text-[#374157] text-[0.88rem] max-w-[300px] leading-[1.55]">
                     Thank you for reaching out. Founder Aryan will evaluate your project and reply within 24 hours.
                   </p>
-                </motion.div>
+                </div>
               ) : (
                 <>
-                  <div className="text-center mb-8 px-2">
-                    <span className="text-xs font-medium uppercase tracking-wider text-[var(--muted-text)] block mb-1">
-                      Direct Consultation
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[var(--foreground)] mb-2">
+                  <div className="text-center mb-6 px-2">
+                    <span className="lg-kicker mb-1.5">Direct Consultation</span>
+                    <h2 className="text-[1.6rem] font-extrabold tracking-[-0.034em] text-[#0d1220] mb-2">
                       Ready to build your digital presence?
                     </h2>
-                    <p className="text-sm text-[var(--muted-text)] leading-relaxed">
-                      Share your goals. We provide a complimentary technical blueprint and fixed price proposal within 24 hours.
+                    <p className="text-[0.86rem] text-[#374157] leading-[1.52]">
+                      Share your goals. We send a fixed-price technical blueprint within 24 hours.
                     </p>
                   </div>
 
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+                  <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <input 
-                          type="text" name="name" required
-                          className="w-full bg-[var(--surface-sunken)] border border-[var(--line)] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#0071e3] dark:focus:border-[#2997ff] transition-all text-[var(--foreground)] placeholder:text-[var(--muted-text)]"
-                          placeholder="Your Name"
-                        />
-                      </div>
-                      <div>
-                        <input 
-                          type="email" name="email" required
-                          className="w-full bg-[var(--surface-sunken)] border border-[var(--line)] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#0071e3] dark:focus:border-[#2997ff] transition-all text-[var(--foreground)] placeholder:text-[var(--muted-text)]"
-                          placeholder="Email Address"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <input 
-                          type="tel" name="phone" required
-                          className="w-full bg-[var(--surface-sunken)] border border-[var(--line)] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#0071e3] dark:focus:border-[#2997ff] transition-all text-[var(--foreground)] placeholder:text-[var(--muted-text)]"
-                          placeholder="Phone / WhatsApp"
-                        />
-                      </div>
-                      <div className="relative">
-                        <select 
-                          name="project_type" required defaultValue=""
-                          className="w-full bg-[var(--surface-sunken)] border border-[var(--line)] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#0071e3] dark:focus:border-[#2997ff] transition-all text-[var(--foreground)] appearance-none cursor-pointer"
-                        >
-                          <option value="" disabled hidden>What do you need?</option>
-                          <option value="Website Development">Website Development</option>
-                          <option value="Google Business SEO">Google Business SEO</option>
-                          <option value="Custom Web / Mobile App">Custom Web / Mobile App</option>
-                          <option value="WhatsApp Store / E-commerce">WhatsApp Store / E-commerce</option>
-                        </select>
-                        <div className="absolute right-4 top-[14px] pointer-events-none">
-                          <svg className="w-4 h-4 text-[var(--muted-text)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <textarea 
-                        name="message" required rows={3}
-                        className="w-full bg-[var(--surface-sunken)] border border-[var(--line)] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#0071e3] dark:focus:border-[#2997ff] transition-all text-[var(--foreground)] resize-none placeholder:text-[var(--muted-text)]"
-                        placeholder="Tell us a little about your business and goals..."
+                      <input
+                        type="text"
+                        name="name"
+                        required
+                        className="w-full bg-white/80 border border-[#0d1220]/10 rounded-[16px] px-4 py-2.5 min-h-[44px] text-[0.88rem] outline-none focus:border-[#0071e3] focus:bg-white text-[#0d1220] placeholder:text-[#606d85]"
+                        placeholder="Your Name"
+                      />
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        className="w-full bg-white/80 border border-[#0d1220]/10 rounded-[16px] px-4 py-2.5 min-h-[44px] text-[0.88rem] outline-none focus:border-[#0071e3] focus:bg-white text-[#0d1220] placeholder:text-[#606d85]"
+                        placeholder="Email Address"
                       />
                     </div>
 
-                    <button 
-                      type="submit" 
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <input
+                        type="tel"
+                        name="phone"
+                        required
+                        className="w-full bg-white/80 border border-[#0d1220]/10 rounded-[16px] px-4 py-2.5 min-h-[44px] text-[0.88rem] outline-none focus:border-[#0071e3] focus:bg-white text-[#0d1220] placeholder:text-[#606d85]"
+                        placeholder="Phone / WhatsApp"
+                      />
+                      <select
+                        name="project_type"
+                        required
+                        defaultValue=""
+                        className="w-full bg-white/80 border border-[#0d1220]/10 rounded-[16px] px-4 py-2.5 min-h-[44px] text-[0.88rem] outline-none focus:border-[#0071e3] focus:bg-white text-[#0d1220] cursor-pointer"
+                      >
+                        <option value="" disabled hidden>
+                          What do you need?
+                        </option>
+                        <option value="Website Development">Website Development</option>
+                        <option value="Google Business SEO">Google Business SEO</option>
+                        <option value="Custom Web / Mobile App">Custom Web / Mobile App</option>
+                        <option value="WhatsApp Store / E-commerce">WhatsApp Store / E-commerce</option>
+                      </select>
+                    </div>
+
+                    <textarea
+                      name="message"
+                      required
+                      rows={3}
+                      className="w-full bg-white/80 border border-[#0d1220]/10 rounded-[16px] px-4 py-2.5 text-[0.88rem] outline-none focus:border-[#0071e3] focus:bg-white text-[#0d1220] resize-none placeholder:text-[#606d85]"
+                      placeholder="Tell us about your business and goals..."
+                    />
+
+                    <button
+                      type="submit"
                       disabled={isSubmitting}
-                      className="w-full rounded-full bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 active:scale-[0.99] py-3.5 mt-2 transition-all disabled:opacity-50 font-medium text-sm flex items-center justify-center gap-2"
+                      className="lg-tap w-full rounded-full glass-pill-dark text-white min-h-[46px] mt-1 disabled:opacity-50 font-semibold text-[0.88rem] cursor-pointer"
                     >
                       {isSubmitting ? "Sending..." : "Request Free Consultation"}
                     </button>
                   </form>
-                  
-                  <p className="text-center text-[11px] text-[var(--muted-text)] mt-4">
-                    Your details remain strictly confidential and will never be shared.
+
+                  <p className="text-center text-[0.72rem] text-[#606d85] mt-3.5">
+                    Your details remain strictly confidential and are never shared.
                   </p>
                 </>
               )}

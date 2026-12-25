@@ -11,7 +11,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { QuoteForm } from "@/components/ui/QuoteForm";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Check, X, ChevronRight } from "lucide-react";
+import { Check, X, ArrowRight } from "lucide-react";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${service.title} for Small Businesses`,
+    title: `${service.title} | ForbTech Solutions`,
     description: service.shortDescription,
     openGraph: {
       title: `${service.title} | ForbTech`,
@@ -76,163 +76,164 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="py-12 md:py-20">
+    <div className="py-8 sm:py-12 relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="lg-container">
         <Breadcrumb
           items={[{ label: "Services", href: "/services" }, { label: service.title }]}
-          className="mb-10"
+          className="mb-6"
         />
 
-        {/* Hero */}
-        <div className="max-w-3xl mb-16">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--apple-blue)]">
-              {service.deliveryTime} Turnaround
-            </span>
-            <span className="text-xs text-[var(--muted-text)]">&bull;</span>
-            <span className="text-xs text-[var(--muted-text)]">Starts from {service.startingPrice}</span>
-          </div>
+        <div className="glass-tray mb-10">
+          <div className="glass-card-strong p-6 sm:p-9">
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className="lg-kicker tabular-nums">{service.deliveryTime} Turnaround</span>
+              <span className="text-[#606d85]">&bull;</span>
+              <span className="text-[0.76rem] font-bold text-[#0fa37c] tabular-nums">
+                From {service.startingPrice}
+              </span>
+            </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[var(--foreground)] tracking-[-0.03em] leading-[1.08]">
-            {service.heroHeadline}
-          </h1>
+            <h1 className="text-[clamp(1.95rem,3.8vw,3rem)] font-extrabold text-[#0d1220] tracking-[-0.04em] leading-[1.06] mb-4 max-w-3xl">
+              {service.heroHeadline}
+            </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-[var(--muted-text)] leading-relaxed prose-readable font-normal">
-            {service.heroSubhead}
-          </p>
+            <p className="prose-justify text-[0.95rem] sm:text-[1.02rem] text-[#374157] leading-[1.6] max-w-[60ch] mb-6">
+              {service.heroSubhead}
+            </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
-            <WhatsAppCTA
-              size="lg"
-              message={`Hi Aryan, I want to discuss ${service.title} (${service.startingPrice}) for my business.`}
-              label={`Discuss ${service.title}`}
-            />
-            <Link
-              href="#quote-form"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--apple-blue)] hover:underline px-4 py-2"
-            >
-              <span>Get fixed scope quote</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Who This Is For vs Who This Is NOT For */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
-          <div className="p-8 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-            <h2 className="text-lg font-semibold text-[var(--foreground)] tracking-tight mb-4">
-              Best suited for:
-            </h2>
-            <ul className="space-y-3 text-sm text-[var(--foreground)]">
-              {service.whoItIsFor.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#34c759] shrink-0 mt-0.5" />
-                  <span className="font-normal">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="p-8 rounded-3xl bg-[var(--surface-sunken)] border border-[var(--line)]">
-            <h2 className="text-lg font-semibold text-[var(--foreground)] tracking-tight mb-4">
-              Not suitable for:
-            </h2>
-            <ul className="space-y-3 text-sm text-[var(--muted-text)]">
-              {service.whoItIsNotFor.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <X className="w-4 h-4 text-[var(--muted-text)] shrink-0 mt-0.5" />
-                  <span className="font-normal">{item}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-wrap items-center gap-3">
+              <WhatsAppCTA
+                size="lg"
+                variant="accent"
+                message={`Hi Aryan, I want to discuss ${service.title} (${service.startingPrice}) for my business.`}
+                label={`Discuss ${service.title}`}
+              />
+              <Link
+                href="#quote-form"
+                className="lg-tap group inline-flex items-center gap-1.5 px-5 min-h-[48px] rounded-full glass-pill-white text-[0.86rem] font-semibold text-[#0d1220]"
+              >
+                <span>Get fixed scope quote</span>
+                <ArrowRight className="w-4 h-4 lg-arrow" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Deliverables Checklist */}
-        <div className="mb-20 p-8 sm:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        {/* Best suited vs Not suitable */}
+        <div className="glass-tray mb-10">
+          <div className="bento-grid-2">
+            <div className="glass-card-strong p-6 sm:p-7">
+              <span className="lg-kicker mb-2" style={{ color: "#0fa37c" }}>
+                Ideal Fit
+              </span>
+              <h2 className="text-[1.2rem] font-extrabold text-[#0d1220] tracking-[-0.03em] mb-4">
+                Best suited for
+              </h2>
+              <ul className="space-y-3 text-[0.86rem] text-[#0d1220]">
+                {service.whoItIsFor.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#0fa37c] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="glass-card p-6 sm:p-7">
+              <span className="lg-kicker mb-2 text-[#606d85]">Exclusions</span>
+              <h2 className="text-[1.2rem] font-extrabold text-[#0d1220] tracking-[-0.03em] mb-4">
+                Not suitable for
+              </h2>
+              <ul className="space-y-3 text-[0.86rem] text-[#374157]">
+                {service.whoItIsNotFor.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <X className="w-4 h-4 text-[#606d85] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Deliverables */}
+        <div className="mb-10">
           <SectionHeader
             eyebrow="Deliverables"
             title="Included with every build."
             subhead="Everything required for a verified, fast, and secure launch."
-            align="left"
-            className="mb-8"
           />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            {service.deliverables.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-start gap-3 p-4 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--line)]"
-              >
-                <Check className="w-4 h-4 text-[#34c759] shrink-0 mt-0.5" />
-                <span className="font-normal text-[var(--foreground)]">{item}</span>
-              </div>
-            ))}
+          <div className="glass-tray">
+            <div className="bento-grid-2">
+              {service.deliverables.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="glass-card-strong px-5 py-4 flex items-start gap-3 text-[0.86rem] font-semibold text-[#0d1220]"
+                >
+                  <Check className="w-4 h-4 text-[#0fa37c] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* 4-Step Process & Timeline */}
-        <div className="mb-20">
+        {/* Process */}
+        <div className="mb-10">
           <SectionHeader
             eyebrow="Milestones"
+            accentColor="#5e5ce6"
             title={`${service.deliveryTime} delivery roadmap.`}
-            subhead="Step-by-step progress tracking on WhatsApp."
           />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {service.process.map((step) => (
-              <div
-                key={step.step}
-                className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-semibold text-[var(--muted-text)]">
-                    Stage 0{step.step}
-                  </span>
-                  <span className="text-xs font-medium text-[var(--apple-blue)]">
-                    {step.days}
-                  </span>
+          <div className="glass-tray">
+            <div className="bento-grid-4">
+              {service.process.map((step) => (
+                <div key={step.step} className="glass-card-strong p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="lg-kicker text-[#5e5ce6] tabular-nums">
+                        Stage 0{step.step}
+                      </span>
+                      <span className="text-[0.72rem] font-bold text-[#0071e3] tabular-nums">
+                        {step.days}
+                      </span>
+                    </div>
+                    <h3 className="text-[1.05rem] font-extrabold text-[#0d1220] mb-1.5">
+                      {step.title}
+                    </h3>
+                    <p className="prose-justify text-[0.8rem] text-[#374157] leading-[1.54]">
+                      {step.desc}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-base font-semibold text-[var(--foreground)] tracking-tight mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-xs text-[var(--muted-text)] leading-relaxed font-normal">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Relevant Live Projects */}
         {relatedProjects.length > 0 && (
-          <div className="mb-20">
+          <div className="mb-10">
             <SectionHeader
               eyebrow="Proof"
-              title="Verified projects in this category."
-              subhead="Inspect the live code and real mobile load speed."
+              title="Verified deployments in this category."
             />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {relatedProjects.map((p) => (
-                <ProjectCard key={p.id} project={p} />
-              ))}
+            <div className="glass-tray">
+              <div className="bento-grid-3">
+                {relatedProjects.map((p) => (
+                  <ProjectCard key={p.id} project={p} />
+                ))}
+              </div>
             </div>
           </div>
         )}
 
-        {/* FAQs */}
-        <div className="mb-20 max-w-3xl mx-auto">
-          <SectionHeader
-            eyebrow="Questions"
-            title="Service inquiries."
-          />
-
+        <div className="mb-10">
+          <SectionHeader eyebrow="Questions" title="Service inquiries." />
           <Accordion
             items={service.faqs.map((f, i) => ({
               id: `faq-${i}`,
@@ -242,8 +243,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           />
         </div>
 
-        {/* Lead Quote Form */}
-        <div id="quote-form" className="max-w-3xl mx-auto pt-8 border-t border-[var(--line)]">
+        <div id="quote-form" className="glass-tray">
           <QuoteForm initialService={service.slug} />
         </div>
       </div>

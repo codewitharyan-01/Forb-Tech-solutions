@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FormField } from "./FormField";
-import { Button } from "./Button";
-import { CheckCircle2, AlertCircle } from "lucide-react";
+import { CheckCircle2, AlertCircle, ArrowRight } from "lucide-react";
 import { z } from "zod";
 
 const quoteSchema = z.object({
@@ -75,9 +74,7 @@ export function QuoteForm({ initialService = "", initialPackage = "", className 
       return;
     }
 
-    if (formData.honeypot) {
-      return;
-    }
+    if (formData.honeypot) return;
 
     setIsSubmitting(true);
 
@@ -104,14 +101,14 @@ export function QuoteForm({ initialService = "", initialPackage = "", className 
 
   if (isSuccess) {
     return (
-      <div className="p-10 rounded-3xl bg-[var(--surface)] border border-[var(--line)] text-center shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-        <div className="w-12 h-12 rounded-full bg-[#34c759]/10 text-[#34c759] flex items-center justify-center mx-auto mb-4">
+      <div className="glass-card-opaque p-8 sm:p-10 text-center">
+        <div className="w-12 h-12 rounded-full bg-[#0fa37c]/12 text-[#0fa37c] flex items-center justify-center mx-auto mb-4">
           <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-2 tracking-tight">
+        <h3 className="text-2xl font-extrabold text-[#0d1220] mb-2 tracking-[-0.03em]">
           Request Received
         </h3>
-        <p className="text-sm text-[var(--muted-text)] mb-6 font-normal">
+        <p className="text-[0.9rem] text-[#374157] leading-[1.58]">
           Aryan will review your requirements and reply with a fixed quote within 24 hours.
         </p>
       </div>
@@ -122,25 +119,22 @@ export function QuoteForm({ initialService = "", initialPackage = "", className 
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={`rounded-3xl bg-[var(--surface)] border border-[var(--line)] p-8 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)] ${className}`}
+      className={`glass-card-strong p-6 sm:p-8 ${className}`}
     >
-      <div className="mb-8">
-        <h3 className="text-2xl sm:text-3xl font-semibold text-[var(--foreground)] tracking-tight">
-          Request a Quote
+      <div className="mb-6">
+        <span className="lg-kicker mb-1.5">Request a Quote</span>
+        <h3 className="text-[1.45rem] font-extrabold text-[#0d1220] tracking-[-0.032em]">
+          Get your fixed blueprint in 24 hours.
         </h3>
-        <p className="text-xs sm:text-sm text-[var(--muted-text)] mt-1 font-normal">
-          Tell us about your project. You will receive an honest scope breakdown within 24 hours.
-        </p>
       </div>
 
       {serverError && (
-        <div className="p-3.5 mb-6 rounded-2xl bg-[#ff3b30]/10 border border-[#ff3b30]/20 text-[#ff3b30] text-xs font-medium flex items-center gap-2">
+        <div className="p-3.5 mb-5 rounded-[16px] bg-[#e11d48]/10 border border-[#e11d48]/20 text-[#be123c] text-[0.78rem] font-semibold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{serverError}</span>
         </div>
       )}
 
-      {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="hp-field">Leave this field blank</label>
         <input
@@ -155,29 +149,29 @@ export function QuoteForm({ initialService = "", initialPackage = "", className 
       </div>
 
       <div className="space-y-4">
-        <FormField
-          label="Your Name"
-          name="fullName"
-          placeholder="Dr. Rajesh Patel"
-          required
-          value={formData.fullName}
-          onChange={handleChange}
-          error={errors.fullName}
-        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <FormField
+            label="Your Name"
+            name="fullName"
+            placeholder="Dr. Rajesh Patel"
+            required
+            value={formData.fullName}
+            onChange={handleChange}
+            error={errors.fullName}
+          />
+          <FormField
+            label="WhatsApp / Phone"
+            name="phone"
+            type="tel"
+            placeholder="98765 43210"
+            required
+            value={formData.phone}
+            onChange={handleChange}
+            error={errors.phone}
+          />
+        </div>
 
-        <FormField
-          label="WhatsApp / Phone Number"
-          name="phone"
-          type="tel"
-          placeholder="98765 43210"
-          required
-          helperText="Used strictly to deliver your quote breakdown via WhatsApp or phone."
-          value={formData.phone}
-          onChange={handleChange}
-          error={errors.phone}
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <FormField
             label="Business Type"
             name="businessType"
@@ -199,9 +193,10 @@ export function QuoteForm({ initialService = "", initialPackage = "", className 
             options={[
               { value: "website-development", label: "Business Website" },
               { value: "google-business-profile", label: "Google Maps & SEO" },
+              { value: "ai-automation", label: "AI Agents & Automation" },
               { value: "ecommerce", label: "WhatsApp Store / Catalog" },
               { value: "app-development", label: "Custom App / Portal" },
-              { value: "it-support", label: "Business Email & IT Support" },
+              { value: "it-support", label: "Business Email & Cloud IT" },
               { value: "ui-ux-design", label: "UI / UX Design" },
             ]}
           />
@@ -234,12 +229,13 @@ export function QuoteForm({ initialService = "", initialPackage = "", className 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full mt-2 py-3 px-6 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-sm transition-all duration-200 disabled:opacity-50 active:scale-[0.98] shadow-xs cursor-pointer"
+          className="lg-tap group w-full min-h-[48px] px-6 rounded-full glass-pill-accent text-white font-semibold text-[0.88rem] inline-flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
         >
-          {isSubmitting ? "Submitting..." : "Send Free Quote Request"}
+          <span>{isSubmitting ? "Submitting..." : "Send Free Quote Request"}</span>
+          {!isSubmitting && <ArrowRight className="w-4 h-4 lg-arrow" aria-hidden="true" />}
         </button>
 
-        <p className="text-center text-[11px] text-[#86868b] mt-3 font-normal">
+        <p className="text-center text-[0.72rem] text-[#606d85]">
           100% confidential. No spam. Fixed price scope within 24 hours.
         </p>
       </div>

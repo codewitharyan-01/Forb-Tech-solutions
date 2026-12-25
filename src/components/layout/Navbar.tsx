@@ -1,187 +1,324 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/content/siteConfig";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { siteConfig } from "@/content/siteConfig";
+import {
+  Menu,
+  X,
+  ArrowRight,
+  MessageCircle,
+  Phone,
+  Globe,
+  MapPin,
+  Briefcase,
+  CreditCard,
+  Layers,
+  Info,
+  BookOpen,
+  Mail,
+} from "lucide-react";
+
+const primaryLinks = [
+  { label: "Services", href: "/services", icon: Globe },
+  { label: "Work", href: "/work", icon: Briefcase },
+  { label: "Pricing", href: "/pricing", icon: CreditCard },
+  { label: "Process", href: "/process", icon: Layers },
+  { label: "About", href: "/about", icon: Info },
+  { label: "Blog", href: "/blog", icon: BookOpen },
+  { label: "Contact", href: "/contact", icon: Mail },
+];
+
+const serviceLinks = [
+  { label: "Website Development", href: "/services/website-development" },
+  { label: "Google Maps & Local SEO", href: "/services/google-business-profile" },
+  { label: "AI Agents & Automation", href: "/services/ai-automation" },
+  { label: "WhatsApp Store & Catalog", href: "/services/ecommerce" },
+  { label: "App & Web Portals", href: "/services/app-development" },
+  { label: "IT Support & Cloud", href: "/services/it-support" },
+  { label: "UI / UX Design", href: "/services/ui-ux-design" },
+];
 
 export function Navbar() {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [thumbStyle, setThumbStyle] = useState<{ left: number; width: number; visible: boolean }>({
+    left: 0,
+    width: 0,
+    visible: false,
+  });
 
-  const navLinks = [
-    {
-      label: "Services",
-      href: "/services",
-      hasDropdown: true,
-      children: [
-        { label: "All Services", href: "/services" },
-        { label: "Website Development", href: "/services/website-development" },
-        { label: "Google Maps & SEO", href: "/services/google-business-profile" },
-        { label: "WhatsApp & E-Commerce", href: "/services/ecommerce" },
-        { label: "App & Web Portals", href: "/services/app-development" },
-        { label: "IT Support & Email", href: "/services/it-support" },
-        { label: "UI / UX Design", href: "/services/ui-ux-design" },
-      ],
-    },
-    { label: "Work", href: "/work" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "Process", href: "/process" },
-    { label: "About", href: "/about" },
-    { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/contact" },
-  ];
+  const navRailRef = useRef<HTMLDivElement | null>(null);
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+  // Scroll progress hairline (passive listener + rAF throttled)
+  useEffect(() => {
+    let ticking = false;
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      setProgress(ratio);
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  // Sliding white active thumb inside nav pill rail
+  useEffect(() => {
+    const updateThumb = () => {
+      const activeLink = primaryLinks.find(
+        (link) => pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href))
+      );
+      const el = activeLink ? itemRefs.current[activeLink.href] : null;
+      if (!el) {
+        setThumbStyle((prev) => ({ ...prev, visible: false }));
+        return;
+      }
+      setThumbStyle({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        visible: true,
+      });
+    };
+
+    updateThumb();
+    window.addEventListener("resize", updateThumb, { passive: true });
+    return () => window.removeEventListener("resize", updateThumb);
+  }, [pathname]);
+
+  // Lock body scroll & Escape key when mobile bottom sheet is open
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSheetOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [sheetOpen]);
+
+  const whatsappUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+    siteConfig.whatsappPrefill
+  )}`;
 
   return (
     <>
-      {/* Apple-style Micro Announcement Ribbon */}
-      <div className="bg-[var(--surface-sunken)] text-[var(--foreground)] text-[11px] py-1.5 px-4 text-center border-b border-[var(--line)]">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
-          <span className="text-[var(--muted-text)]">Fixed quotes. 100% code ownership. Handcrafted in Gujarat.</span>
-          <Link href="/pricing" className="text-[#0071e3] dark:text-[#2997ff] hover:underline font-medium ml-1">
-            Explore pricing &rarr;
-          </Link>
-        </div>
-      </div>
+      <div className="sticky top-0 z-40 w-full pt-3 sm:pt-3.5 pb-1 pointer-events-none">
+        <header className="lg-container pointer-events-auto">
+          <div className="glass-header-bar relative h-[50px] sm:h-[54px] px-2 sm:px-2.5 flex items-center justify-between gap-2 overflow-x-clip">
+            {/* Left: Brand Pill inside Recessed Tray */}
+            <div className="nav-brand-tray shrink-0">
+              <div className="glass-pill-white pl-1 pr-2 py-0.5 flex items-center">
+                <Logo />
+              </div>
+            </div>
 
-      {/* Main Frosted Glass Navigation Bar */}
-      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[var(--background)]/85 border-b border-[var(--line)]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-12 sm:h-13 flex items-center justify-between">
-          {/* Logo with 3s hold secret HQ gateway */}
-          <Logo />
-
-          {/* Centered Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-
-              if (link.hasDropdown) {
-                return (
-                  <div
-                    key={link.label}
-                    className="relative"
-                    onMouseEnter={() => setServicesDropdownOpen(true)}
-                    onMouseLeave={() => setServicesDropdownOpen(false)}
-                  >
+            {/* Center: Pill-group navigation with sliding white active thumb */}
+            <nav
+              aria-label="Main Navigation"
+              className="hidden min-[981px]:flex items-center glass-tray-pill p-1"
+            >
+              <div ref={navRailRef} className="relative flex items-center gap-0.5">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 bottom-0 left-0 glass-pill-white transition-transform duration-300"
+                  style={{
+                    width: `${thumbStyle.width}px`,
+                    transform: `translateX(${thumbStyle.left}px)`,
+                    opacity: thumbStyle.visible ? 1 : 0,
+                    transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
+                  }}
+                />
+                {primaryLinks.map((link) => {
+                  const isActive =
+                    pathname === link.href ||
+                    (link.href !== "/" && pathname.startsWith(link.href));
+                  return (
                     <Link
+                      key={link.href}
+                      ref={(node) => {
+                        itemRefs.current[link.href] = node;
+                      }}
                       href={link.href}
-                      className={`inline-flex items-center gap-1 text-xs tracking-tight transition-colors py-1 ${
-                        isActive
-                          ? "text-[var(--foreground)] font-medium"
-                          : "text-[var(--muted-text)] hover:text-[var(--foreground)]"
-                      }`}
+                      className={`lg-tap relative z-10 px-3.5 py-1.5 rounded-full text-[0.79rem] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors ${isActive
+                          ? "text-[#0d1220]"
+                          : "text-[#374157] hover:text-[#0d1220]"
+                        }`}
                     >
-                      <span>{link.label}</span>
-                      <ChevronDown className="w-3 h-3 opacity-60" />
+                      {link.label}
                     </Link>
-
-                    {servicesDropdownOpen && (
-                      <div className="absolute top-full left-0 w-56 pt-2 shadow-xl animate-in fade-in duration-100">
-                        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] backdrop-blur-xl p-1.5 shadow-lg">
-                          {link.children?.map((child) => (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              onClick={() => setServicesDropdownOpen(false)}
-                              className="block px-3 py-2 text-xs rounded-xl text-[var(--foreground)] hover:bg-[var(--surface-sunken)] transition-colors"
-                            >
-                              {child.label}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className={`text-xs tracking-tight transition-colors py-1 ${
-                    isActive
-                      ? "text-[var(--foreground)] font-medium"
-                      : "text-[var(--muted-text)] hover:text-[var(--foreground)]"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Right CTA & Controls */}
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-3.5 py-1 text-xs font-medium rounded-full bg-[#0071e3] text-white hover:bg-[#0077ed] transition-colors shadow-xs"
-            >
-              Get a Quote
-            </Link>
-
-            {/* Mobile Hamburger Toggle */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 rounded-full text-[var(--foreground)] hover:bg-[var(--surface-sunken)] transition-colors"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[var(--line)] bg-[var(--surface)] backdrop-blur-2xl px-6 py-6 shadow-xl animate-in slide-in-from-top-1 duration-150">
-            <nav className="flex flex-col space-y-3" aria-label="Mobile Navigation">
-              {navLinks.map((link) => (
-                <div key={link.label}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5 text-base font-medium text-[var(--foreground)] hover:opacity-75"
-                  >
-                    {link.label}
-                  </Link>
-                  {link.children && (
-                    <div className="pl-3 space-y-1.5 mt-1 border-l border-[var(--line)]">
-                      {link.children.slice(1).map((sub) => (
-                        <Link
-                          key={sub.href}
-                          href={sub.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="block py-1 text-xs text-[var(--muted-text)] hover:text-[var(--foreground)]"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
+                  );
+                })}
+              </div>
             </nav>
 
-            <div className="mt-6 pt-6 border-t border-[var(--line)] flex flex-col gap-2">
+            {/* Right: Dark pill CTA (desktop) & Pill hamburger button (mobile <= 980px) */}
+            <div className="flex items-center gap-2 shrink-0">
               <Link
                 href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-2.5 rounded-full bg-[#0071e3] text-white font-medium text-xs shadow-xs"
+                className="lg-tap hidden min-[981px]:inline-flex items-center gap-1.5 glass-pill-dark px-4 py-2 text-[0.79rem] font-semibold whitespace-nowrap group"
               >
-                Get a Quote
+                <span>Get a Quote</span>
+                <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
               </Link>
+
+              <button
+                type="button"
+                onClick={() => setSheetOpen(true)}
+                className="lg-tap min-[981px]:hidden inline-flex items-center gap-1.5 glass-pill-white px-3.5 min-h-[38px] text-[0.8rem] font-semibold text-[#0d1220] cursor-pointer"
+                aria-label="Open navigation menu"
+                aria-expanded={sheetOpen}
+                aria-controls="mobile-nav-sheet"
+              >
+                <Menu className="w-4 h-4" aria-hidden="true" />
+                <span>Menu</span>
+              </button>
+            </div>
+
+            {/* 2px Gradient Scroll-Progress Hairline along bottom edge */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-5 right-5 bottom-0 h-[2px] rounded-full overflow-hidden"
+            >
+              <div
+                className="h-full w-full origin-left"
+                style={{
+                  transform: `scaleX(${progress})`,
+                  background:
+                    "linear-gradient(90deg, #0071e3 0%, #5e5ce6 45%, #0fa37c 80%, #d97706 100%)",
+                }}
+              />
             </div>
           </div>
-        )}
-      </header>
+        </header>
+      </div>
+
+      {/* Mobile Bottom Glass Sheet Drawer (replaces floating bottom tab dock) */}
+      {sheetOpen && (
+        <div
+          className="fixed inset-0 z-50 min-[981px]:hidden flex items-end justify-center"
+          role="dialog"
+          aria-modal="true"
+          id="mobile-nav-sheet"
+          aria-label="Navigation menu"
+        >
+          {/* Scrim */}
+          <div
+            className="fixed inset-0 bg-[#0d1220]/30 backdrop-blur-[6px]"
+            onClick={() => setSheetOpen(false)}
+          />
+
+          {/* Bottom Glass Sheet */}
+          <div className="lg-sheet-up relative z-10 w-full max-w-lg mx-2 mb-2 rounded-[30px] glass-sheet-surface p-4 pb-[max(1.1rem,env(safe-area-inset-bottom))] max-h-[86vh] overflow-y-auto">
+            {/* Sheet grabber */}
+            <div className="w-10 h-1 rounded-full bg-[#0d1220]/15 mx-auto mb-3.5" aria-hidden="true" />
+
+            <div className="flex items-center justify-between px-1 mb-3">
+              <div className="nav-brand-tray">
+                <div className="glass-pill-white pl-1 pr-2 py-0.5 flex items-center">
+                  <Logo />
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSheetOpen(false)}
+                aria-label="Close navigation menu"
+                className="lg-tap w-11 h-11 rounded-full glass-pill-white flex items-center justify-center text-[#0d1220] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Primary Nav Pill Grid inside Recessed Tray */}
+            <div className="glass-tray mb-3">
+              <div className="grid grid-cols-2 gap-2">
+                {primaryLinks.map((link) => {
+                  const Icon = link.icon;
+                  const isActive =
+                    pathname === link.href ||
+                    (link.href !== "/" && pathname.startsWith(link.href));
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setSheetOpen(false)}
+                      className={`lg-tap flex items-center gap-2.5 px-3.5 min-h-[44px] rounded-[18px] text-[0.86rem] font-semibold ${isActive
+                          ? "glass-pill-dark text-white"
+                          : "glass-pill-white text-[#0d1220]"
+                        }`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0 opacity-85" aria-hidden="true" />
+                      <span className="truncate">{link.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quick Service Links */}
+            <div className="glass-tray mb-3">
+              <div className="flex items-center gap-1.5 px-2 pt-0.5 pb-2">
+                <MapPin className="w-3.5 h-3.5 text-[#0071e3]" aria-hidden="true" />
+                <span className="lg-kicker">Core Services</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {serviceLinks.map((sub) => (
+                  <Link
+                    key={sub.href}
+                    href={sub.href}
+                    onClick={() => setSheetOpen(false)}
+                    className="lg-tap px-3 py-2 min-h-[38px] inline-flex items-center rounded-full bg-white/75 border border-white/90 text-[0.76rem] font-semibold text-[#374157]"
+                  >
+                    {sub.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom Contact Action Pills */}
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={`tel:${siteConfig.phone}`}
+                className="lg-tap inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-full glass-pill-white text-[#0d1220] text-[0.84rem] font-semibold"
+              >
+                <Phone className="w-4 h-4 text-[#0071e3]" aria-hidden="true" />
+                <span>Call Aryan</span>
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lg-tap inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-full glass-pill-accent text-white text-[0.84rem] font-semibold"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

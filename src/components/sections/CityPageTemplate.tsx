@@ -9,7 +9,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { QuoteForm } from "@/components/ui/QuoteForm";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 
 interface CityPageTemplateProps {
   city: CityItem;
@@ -38,122 +38,121 @@ export function CityPageTemplate({ city }: CityPageTemplateProps) {
   };
 
   return (
-    <div className="py-12 md:py-20">
+    <div className="py-8 sm:py-12 relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <Breadcrumb items={[{ label: city.title }]} className="mb-10" />
+      <div className="lg-container">
+        <Breadcrumb items={[{ label: city.title }]} className="mb-6" />
 
-        {/* Hero */}
-        <div className="max-w-3xl mb-16">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--apple-blue)] block mb-3">
-            Service Area &bull; {city.cityName}, Gujarat
-          </span>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[var(--foreground)] tracking-[-0.03em] leading-[1.08]">
-            {city.headline}
-          </h1>
-
-          <p className="mt-5 text-base sm:text-lg text-[var(--muted-text)] leading-relaxed prose-readable font-normal">
-            {city.subhead}
-          </p>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
-            <WhatsAppCTA
-              size="lg"
-              label={`Chat About ${city.cityName} Website`}
-              message={`Hi Aryan, I run a business in ${city.cityName} and want to discuss building a website.`}
-            />
-            <Link
-              href="#quote-form"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--apple-blue)] hover:underline px-4 py-2"
-            >
-              <span>Get a free quote</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Local Business Reality */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
-          <div className="lg:col-span-7 p-8 rounded-3xl bg-[var(--surface)] border border-[var(--line)] shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-4">
-            <h2 className="text-2xl font-semibold text-[var(--foreground)] tracking-tight">
-              Why Local Businesses in {city.cityName} Need Speed
-            </h2>
-            <p className="text-sm text-[var(--muted-text)] leading-relaxed font-normal">
-              {city.localContext}
+        <div className="glass-tray mb-10">
+          <div className="glass-card-strong p-6 sm:p-9">
+            <span className="lg-kicker mb-2">Service Area &bull; {city.cityName}, Gujarat</span>
+            <h1 className="text-[clamp(1.95rem,3.8vw,3rem)] font-extrabold text-[#0d1220] tracking-[-0.04em] leading-[1.06] mb-4 max-w-3xl">
+              {city.headline}
+            </h1>
+            <p className="prose-justify text-[0.95rem] sm:text-[1.02rem] text-[#374157] leading-[1.6] max-w-[60ch] mb-6">
+              {city.subhead}
             </p>
-            <div className="pt-6 border-t border-[var(--line)] space-y-2.5 text-xs text-[var(--foreground)]">
-              <div className="flex items-center gap-2.5">
-                <Check className="w-4 h-4 text-[#34c759]" />
-                <span className="font-normal">On-page Local SEO schema targeted specifically to {city.cityName}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Check className="w-4 h-4 text-[#34c759]" />
-                <span className="font-normal">1-Tap WhatsApp and call buttons for mobile customers</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Check className="w-4 h-4 text-[#34c759]" />
-                <span className="font-normal">Google Maps #1 ranking optimization &amp; review QR funnels</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Neighborhoods */}
-          <div className="lg:col-span-5 p-8 rounded-3xl bg-[var(--surface-sunken)] border border-[var(--line)]">
-            <h3 className="text-sm font-semibold text-[var(--foreground)] mb-3 tracking-tight">
-              Key Areas Served:
-            </h3>
-            <ul className="space-y-2 text-xs text-[var(--muted-text)] mb-6">
-              {city.keyAreas.map((area, idx) => (
-                <li key={idx} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--muted-text)]" />
-                  <span>{area}</span>
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="text-sm font-semibold text-[var(--foreground)] mb-2 tracking-tight">
-              Local Industries:
-            </h3>
-            <div className="flex flex-wrap gap-1.5">
-              {city.popularIndustries.map((ind, idx) => (
-                <span
-                  key={idx}
-                  className="px-2.5 py-1 text-[11px] rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--muted-text)]"
-                >
-                  {ind}
-                </span>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <WhatsAppCTA
+                size="lg"
+                variant="accent"
+                label={`Chat About ${city.cityName} Build`}
+                message={`Hi Aryan, I run a business in ${city.cityName} and want to discuss building a website.`}
+              />
+              <Link
+                href="#quote-form"
+                className="lg-tap group inline-flex items-center gap-1.5 px-5 min-h-[48px] rounded-full glass-pill-white text-[0.86rem] font-semibold text-[#0d1220]"
+              >
+                <span>Get free quote</span>
+                <ArrowRight className="w-4 h-4 lg-arrow" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Live Work Proof */}
-        <div className="mb-20">
+        <div className="glass-tray mb-10">
+          <div className="bento-grid-main">
+            <div className="glass-card-strong p-6 sm:p-7 space-y-4">
+              <h2 className="text-[1.35rem] font-extrabold text-[#0d1220] tracking-[-0.03em]">
+                Why Businesses in {city.cityName} Need Speed
+              </h2>
+              <p className="prose-justify text-[0.88rem] text-[#374157] leading-[1.62]">
+                {city.localContext}
+              </p>
+              <div className="glass-well p-4 space-y-2.5 text-[0.82rem] font-semibold text-[#0d1220]">
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#0fa37c] shrink-0 mt-0.5" />
+                  <span>On-page Local SEO schema targeted specifically to {city.cityName}</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#0071e3] shrink-0 mt-0.5" />
+                  <span>1-Tap WhatsApp and call buttons for mobile buyers</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#5e5ce6] shrink-0 mt-0.5" />
+                  <span>Google Maps #1 optimization &amp; review QR funnels</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="glass-card-opaque p-6 sm:p-7 space-y-5">
+              <div>
+                <span className="lg-kicker mb-2.5" style={{ color: "#5e5ce6" }}>
+                  Key Areas Served
+                </span>
+                <ul className="space-y-2 text-[0.82rem] font-semibold text-[#374157]">
+                  {city.keyAreas.map((area, idx) => (
+                    <li key={idx} className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0071e3]" />
+                      <span>{area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-[#0d1220]/8">
+                <span className="lg-kicker mb-2.5" style={{ color: "#0fa37c" }}>
+                  Local Industries
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {city.popularIndustries.map((ind, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 text-[0.72rem] font-bold rounded-full bg-white border border-[#0d1220]/8 text-[#0d1220]"
+                    >
+                      {ind}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mb-10">
           <SectionHeader
             eyebrow="Proof"
-            title="Recent projects built in Gujarat."
+            title="Recent deployments in Gujarat."
             subhead="Tested on Indian mobile networks with sub-2s load speeds."
           />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {localProjects.map((proj) => (
-              <ProjectCard key={proj.id} project={proj} />
-            ))}
+          <div className="glass-tray">
+            <div className="bento-grid-3">
+              {localProjects.map((proj) => (
+                <ProjectCard key={proj.id} project={proj} />
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Local FAQs */}
-        <div className="max-w-3xl mx-auto mb-20">
+        <div className="mb-10">
           <SectionHeader
             eyebrow="Local Inquiries"
             title={`Website development in ${city.cityName}.`}
           />
-
           <Accordion
             items={city.localFaqs.map((f, i) => ({
               id: `faq-city-${i}`,
@@ -163,8 +162,7 @@ export function CityPageTemplate({ city }: CityPageTemplateProps) {
           />
         </div>
 
-        {/* Lead Quote Form */}
-        <div id="quote-form" className="max-w-3xl mx-auto pt-8 border-t border-[var(--line)]">
+        <div id="quote-form" className="glass-tray">
           <QuoteForm initialService="website-development" />
         </div>
       </div>
