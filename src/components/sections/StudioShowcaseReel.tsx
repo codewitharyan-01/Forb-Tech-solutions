@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Play, Pause, ArrowRight, Layers, Cpu, Smartphone } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 
 interface ReelSlide {
   id: string;
@@ -138,7 +139,7 @@ export function StudioShowcaseReel() {
           <div className="glass-tray">
             <div className="bento-grid-main items-stretch">
               {/* Visual Viewport Frame */}
-              <div className="glass-card-opaque p-3 sm:p-4 flex flex-col justify-between gap-3">
+              <ParallaxLayer speed={0.045} className="glass-card-opaque p-3 sm:p-4 flex flex-col justify-between gap-3">
                 <div className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden bg-[#eef3fb] border border-[#0d1220]/8">
                   {slides.map((slide, idx) => {
                     const active = idx === activeIndex;
@@ -216,7 +217,7 @@ export function StudioShowcaseReel() {
                     );
                   })}
                 </div>
-              </div>
+              </ParallaxLayer>
 
               {/* Right Narrative & Controls Capsule */}
               <div className="glass-card-strong p-6 sm:p-8 flex flex-col justify-between gap-6">

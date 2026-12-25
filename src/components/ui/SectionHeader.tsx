@@ -1,4 +1,5 @@
 import React from "react";
+import { TextReveal } from "@/components/ui/TextReveal";
 
 interface SectionHeaderProps {
   eyebrow?: string;
@@ -33,7 +34,7 @@ export function SectionHeader({
               {eyebrow}
             </span>
           )}
-          <h2 className="lg-section-title">{title}</h2>
+          <TextReveal text={title} as="h2" className="lg-section-title" />
           {subhead && (
             <p className="mt-2.5 text-[0.95rem] text-[#374157] leading-[1.58] max-w-[60ch]">
               {subhead}
@@ -60,7 +61,7 @@ export function SectionHeader({
           {eyebrow}
         </span>
       )}
-      <h2 className="lg-section-title">{title}</h2>
+      <TextReveal text={title} as="h2" className="lg-section-title" />
       {subhead && (
         <p className="mt-2.5 text-[0.95rem] text-[#374157] leading-[1.58] max-w-[60ch]">
           {subhead}

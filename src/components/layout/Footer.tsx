@@ -7,6 +7,7 @@ import {
   Phone,
   Mail,
   MapPin,
+  ArrowUp,
 } from "lucide-react";
 
 const quickJumps = [
@@ -242,7 +243,7 @@ export function Footer() {
             <p className="text-center sm:text-left tabular-nums">
               &copy; {currentYear} ForbTech &bull; {siteConfig.phoneDisplay} &bull; {siteConfig.openingHours}
             </p>
-            <div className="flex items-center flex-wrap justify-center gap-x-4 gap-y-1">
+            <div className="flex items-center flex-wrap justify-center gap-x-4 gap-y-1.5">
               <Link href="/privacy" className="hover:text-[#0d1220] transition-colors">
                 Privacy Policy
               </Link>
@@ -252,6 +253,14 @@ export function Footer() {
               <Link href="/refund-policy" className="hover:text-[#0d1220] transition-colors">
                 Refund Policy
               </Link>
+              <a
+                href="#top"
+                aria-label="Back to top"
+                className="lg-tap inline-flex items-center gap-1 px-3 py-1 rounded-full glass-pill-white text-[0.72rem] font-bold text-[#0d1220]"
+              >
+                <span>Top</span>
+                <ArrowUp className="w-3 h-3" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

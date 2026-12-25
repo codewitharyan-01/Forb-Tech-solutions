@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Zap, MapPin, MessageSquare, Key, CheckCircle2, ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 
 export function AppleBentoGrid() {
   return (
@@ -49,7 +50,7 @@ export function AppleBentoGrid() {
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="px-2">
                     <div className="text-[1.45rem] sm:text-[1.7rem] font-extrabold text-[#0fa37c] leading-none tabular-nums">
-                      0.6s
+                      <AnimatedNumber value={0.6} decimals={1} suffix="s" />
                     </div>
                     <div className="text-[0.68rem] font-bold text-[#606d85] uppercase tracking-[0.04em] mt-1.5">
                       FCP
@@ -57,7 +58,7 @@ export function AppleBentoGrid() {
                   </div>
                   <div className="px-2 border-x border-[#0d1220]/8">
                     <div className="text-[1.45rem] sm:text-[1.7rem] font-extrabold text-[#0071e3] leading-none tabular-nums">
-                      1.1s
+                      <AnimatedNumber value={1.1} decimals={1} suffix="s" />
                     </div>
                     <div className="text-[0.68rem] font-bold text-[#606d85] uppercase tracking-[0.04em] mt-1.5">
                       LCP
@@ -65,7 +66,7 @@ export function AppleBentoGrid() {
                   </div>
                   <div className="px-2">
                     <div className="text-[1.45rem] sm:text-[1.7rem] font-extrabold text-[#5e5ce6] leading-none tabular-nums">
-                      0.00
+                      <AnimatedNumber value={0.0} decimals={2} />
                     </div>
                     <div className="text-[0.68rem] font-bold text-[#606d85] uppercase tracking-[0.04em] mt-1.5">
                       CLS

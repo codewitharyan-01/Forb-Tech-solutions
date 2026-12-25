@@ -13,7 +13,11 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { AppleDeviceFrame } from "@/components/ui/AppleDeviceFrame";
 import { LiveStatusPill } from "@/components/ui/LiveStatusPill";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { TextReveal } from "@/components/ui/TextReveal";
+import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
+import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { HeroCapabilityTabs } from "@/components/sections/HeroCapabilityTabs";
+import { CompanyStoryChapters } from "@/components/sections/CompanyStoryChapters";
 import { AppleBentoGrid } from "@/components/sections/AppleBentoGrid";
 import { StudioShowcaseReel } from "@/components/sections/StudioShowcaseReel";
 import { EnterprisePractices } from "@/components/sections/EnterprisePractices";
@@ -120,9 +124,12 @@ export default function HomePage() {
                 <div className="space-y-4">
                   <LiveStatusPill />
 
-                  <h1 className="text-[clamp(2.05rem,4.3vw,3.4rem)] font-extrabold text-[#0d1220] tracking-[-0.044em] leading-[1.03]">
-                    Software, Web &amp; IT Solutions Engineered to Scale.
-                  </h1>
+                  <TextReveal
+                    text="Software, Web & IT Solutions Engineered to Scale."
+                    as="h1"
+                    staggerMs={42}
+                    className="text-[clamp(2.05rem,4.3vw,3.4rem)] font-extrabold text-[#0d1220] tracking-[-0.044em] leading-[1.03]"
+                  />
 
                   <HeroCapabilityTabs />
                 </div>
@@ -162,35 +169,35 @@ export default function HomePage() {
               </div>
 
               {/* Right Interactive Live Preview Capsule */}
-              <div className="glass-card p-4 sm:p-5 flex flex-col justify-center">
+              <ParallaxLayer speed={-0.05} className="glass-card p-4 sm:p-5 flex flex-col justify-center">
                 <AppleDeviceFrame />
-              </div>
+              </ParallaxLayer>
             </div>
 
-            {/* Nested Metrics Strip Tray */}
+            {/* Nested Metrics Strip Tray with Animated Counters */}
             <div className="mt-3.5 bento-grid-4">
               <div className="glass-card lg-hover-subtle px-5 py-4 flex items-center justify-between gap-3">
                 <span className="text-[0.78rem] font-semibold text-[#374157]">Live builds</span>
                 <span className="text-[1.45rem] font-extrabold tracking-[-0.04em] text-[#0d1220] tabular-nums">
-                  6+
+                  <AnimatedNumber value={6} suffix="+" />
                 </span>
               </div>
               <div className="glass-card lg-hover-subtle px-5 py-4 flex items-center justify-between gap-3">
                 <span className="text-[0.78rem] font-semibold text-[#374157]">Launch time</span>
                 <span className="text-[1.45rem] font-extrabold tracking-[-0.04em] text-[#5e5ce6] tabular-nums">
-                  7 Days
+                  <AnimatedNumber value={7} suffix=" Days" />
                 </span>
               </div>
               <div className="glass-card lg-hover-subtle px-5 py-4 flex items-center justify-between gap-3">
                 <span className="text-[0.78rem] font-semibold text-[#374157]">4G mobile load</span>
                 <span className="text-[1.45rem] font-extrabold tracking-[-0.04em] text-[#0071e3] tabular-nums">
-                  &lt; 2.0s
+                  <AnimatedNumber value={2.0} decimals={1} prefix="< " suffix="s" />
                 </span>
               </div>
               <div className="glass-card lg-hover-subtle px-5 py-4 flex items-center justify-between gap-3">
                 <span className="text-[0.78rem] font-semibold text-[#374157]">IP ownership</span>
                 <span className="text-[1.45rem] font-extrabold tracking-[-0.04em] text-[#0fa37c] tabular-nums">
-                  100%
+                  <AnimatedNumber value={100} suffix="%" />
                 </span>
               </div>
             </div>
@@ -198,7 +205,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 01 · ASYMMETRIC BENTO GRID: CORE ARCHITECTURE */}
+      {/* 01 · STORYTELLING CHAPTERS (4-STEP EVOLUTION) */}
+      <CompanyStoryChapters />
+
+      {/* 02 · ASYMMETRIC BENTO GRID: CORE ARCHITECTURE */}
       <ScrollReveal>
         <AppleBentoGrid />
       </ScrollReveal>

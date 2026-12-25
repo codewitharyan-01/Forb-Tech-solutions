@@ -174,11 +174,21 @@ export function Navbar() {
               </div>
             </nav>
 
-            {/* Right: Dark pill CTA (desktop) & Pill hamburger button (mobile <= 980px) */}
-            <div className="flex items-center gap-2 shrink-0">
+            {/* Right: Action Pill Buttons (WhatsApp + Quote CTA) & Mobile Menu */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lg-tap hidden sm:inline-flex items-center gap-1.5 glass-pill-white px-3.5 min-h-[36px] text-[0.76rem] font-semibold text-[#0b7a5d] whitespace-nowrap"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#0fa37c]" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+
               <Link
                 href="/contact"
-                className="lg-tap hidden min-[981px]:inline-flex items-center gap-1.5 glass-pill-dark px-4 py-2 text-[0.79rem] font-semibold whitespace-nowrap group"
+                className="lg-tap inline-flex items-center gap-1.5 glass-pill-dark px-3.5 sm:px-4 min-h-[36px] text-[0.76rem] sm:text-[0.79rem] font-semibold whitespace-nowrap group"
               >
                 <span>Get a Quote</span>
                 <ArrowRight className="w-3.5 h-3.5 lg-arrow" aria-hidden="true" />
@@ -187,13 +197,13 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setSheetOpen(true)}
-                className="lg-tap min-[981px]:hidden inline-flex items-center gap-1.5 glass-pill-white px-3.5 min-h-[38px] text-[0.8rem] font-semibold text-[#0d1220] cursor-pointer"
+                className="lg-tap min-[981px]:hidden inline-flex items-center gap-1.5 glass-pill-white px-3 min-h-[36px] text-[0.78rem] font-semibold text-[#0d1220] cursor-pointer"
                 aria-label="Open navigation menu"
                 aria-expanded={sheetOpen}
                 aria-controls="mobile-nav-sheet"
               >
                 <Menu className="w-4 h-4" aria-hidden="true" />
-                <span>Menu</span>
+                <span className="hidden min-[400px]:inline">Menu</span>
               </button>
             </div>
 
